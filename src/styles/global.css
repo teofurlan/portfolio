@@ -160,6 +160,9 @@ table.parts .bal{width:24px;height:24px;font-size:12px}
 .grp h2{font-size:34px;font-weight:700}
 .grp .mono{color:var(--ink2)}
 .sheet{position:relative;border:2px solid var(--line);background:var(--sheet);margin:0 0 40px;padding:30px 36px 36px}
+/* Home sections below the hero skip style/layout/paint until near the viewport (main-thread cost, P6 Lighthouse).
+   `auto` in contain-intrinsic-size remembers the real height once rendered, so the scroll rail stays stable. */
+#projects .sheet,#build,#ai,#writing,#about,footer.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .sheet::before{content:"";position:absolute;inset:6px;border:1px solid var(--hair);pointer-events:none}
 .sheet>*{position:relative}
 .sh{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
