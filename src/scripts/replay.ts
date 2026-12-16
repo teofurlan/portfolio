@@ -260,6 +260,20 @@ function init(root: HTMLElement) {
     });
     marks.append(b);
   });
+  // Many chapters cannot keep 24px touch targets apart on a narrow track (WCAG 2.5.8). Below that
+  // width the markers become decorative ticks; the chapter list and the slider still navigate.
+  const markEls = [...marks.querySelectorAll<HTMLButtonElement>('.rp-mark')];
+  const fitMarks = () => {
+    const fits = track.clientWidth >= markEls.length * 24;
+    markEls.forEach((m) => {
+      m.tabIndex = fits ? 0 : -1;
+      m.classList.toggle('rp-tick', !fits);
+      if (fits) m.removeAttribute('aria-hidden');
+      else m.setAttribute('aria-hidden', 'true');
+    });
+  };
+  fitMarks();
+  new ResizeObserver(fitMarks).observe(track);
   track.addEventListener('click', (ev) => {
     const r = track.getBoundingClientRect();
     jump(Math.round(((ev.clientX - r.left) / r.width) * N));

@@ -453,6 +453,7 @@ body>main,body>.shell{width:100%}
 .rp-marks{position:absolute;inset:0;pointer-events:none}
 .rp-mark{position:absolute;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 10px/1 var(--mono);cursor:pointer;pointer-events:auto}
 .rp-mark:hover{background:var(--ink);color:var(--bg)}
+.rp-mark.rp-tick{pointer-events:none}
 .rp-now{flex-basis:100%;margin:0;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rp-now:empty{display:none}
 
