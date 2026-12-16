@@ -158,7 +158,7 @@ Teo: Spanish review, certificates, media. P5 (daily decoration, `odd/tasks/p5-de
 | Task | Status | Commit |
 |---|---|---|
 | Replay contrast/ARIA/focus polish, OG card (`public/og.png`), `robots.txt`, bilingual `sitemap.xml`, Socra DEV post | done (branch `p6-polish`) | `bbc546b`, `4d9f653` |
-| Lighthouse ≥ 95 mobile, a11y pass, no-JS check | in progress / pending formal run | |
+| Lighthouse ≥ 95 mobile, a11y pass, no-JS check | in progress: local build `/` perf 97–99, `/es/` perf 90 (single run, ±5 noise), a11y/SEO/best-practices 100; PageSpeed Insights run and manual scroll check (rail, anchors) pending; no-JS check pending | `8b2223e`, `0cb4368` |
 | Public CV PDF (no phone, GitHub added) | done | `0b350a1` |
 | Deploy to workers.dev, then connect teofurlan.com | done (PRs #1–#6) | `093cfaf`, `daf5d00` |
 
