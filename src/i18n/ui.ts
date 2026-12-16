@@ -31,8 +31,8 @@ const en = {
   'contact.copied': 'Copied',
 
   'footer.builtWith': 'Built with the {gentle} harness and {aihero} skills',
-  'footer.llm': 'Copy edited with an LLM. The raw build conversation is {here}, in Spanish.',
-  'footer.llmLink': 'here',
+  'footer.llm': 'Copy edited with an LLM. You can read the {here}, in Spanish.',
+  'footer.llmLink': 'raw build conversation',
   'footer.colophon': 'Colophon',
   'footer.rss': 'RSS',
 
@@ -115,8 +115,8 @@ const es: Record<UiKey, string> = {
   'contact.copied': 'Copiado',
 
   'footer.builtWith': 'Hecho con el arnés {gentle} y las skills de {aihero}',
-  'footer.llm': 'Traducido con un LLM y pendiente de revisión. La conversación completa de la construcción está {here}, en español.',
-  'footer.llmLink': 'aquí',
+  'footer.llm': 'Traducido con un LLM y pendiente de revisión. Podés leer la {here}, en español.',
+  'footer.llmLink': 'conversación completa de la construcción',
   'footer.colophon': 'Colofón',
   'footer.rss': 'RSS',
 

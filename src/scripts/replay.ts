@@ -260,6 +260,23 @@ function init(root: HTMLElement) {
     });
     marks.append(b);
   });
+  // Markers sit at c.i / N, so chapters can start only a few items apart. A marker stays a button only
+  // when both neighbours are at least 24px away (WCAG 2.5.8); otherwise it becomes a decorative tick.
+  // The chapter list and the slider still reach every chapter.
+  const markEls = [...marks.querySelectorAll<HTMLButtonElement>('.rp-mark')];
+  const fitMarks = () => {
+    const w = track.clientWidth;
+    const x = chapters.map((c) => (c.i / N) * w);
+    markEls.forEach((m, k) => {
+      const apart = (k === 0 || x[k] - x[k - 1] >= 24) && (k === x.length - 1 || x[k + 1] - x[k] >= 24);
+      m.tabIndex = apart ? 0 : -1;
+      m.classList.toggle('rp-tick', !apart);
+      if (apart) m.removeAttribute('aria-hidden');
+      else m.setAttribute('aria-hidden', 'true');
+    });
+  };
+  fitMarks();
+  new ResizeObserver(fitMarks).observe(track);
   track.addEventListener('click', (ev) => {
     const r = track.getBoundingClientRect();
     jump(Math.round(((ev.clientX - r.left) / r.width) * N));
