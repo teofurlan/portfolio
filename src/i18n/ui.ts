@@ -125,7 +125,7 @@ const es: Record<UiKey, string> = {
   'meta.stack': 'Stack',
   'meta.team': 'Equipo',
   'meta.owned': 'Lo que hice yo',
-  'meta.repo': 'Repositorio',
+  'meta.repo': 'Repo',
   'meta.private': 'Privado, sin enlace.',
   'meta.solo': 'Individual',
   'meta.teamOf': 'Equipo de',
