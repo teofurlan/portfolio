@@ -198,6 +198,11 @@ svg .st{fill:none;stroke:var(--hair);stroke-width:1.2;stroke-dasharray:3 3}
 svg .fig-t{font-family:var(--mono);font-size:11px;fill:var(--ink)}
 svg .fig-t.s{font-size:10px;fill:var(--ink2)}
 svg .fig-t.bl{fill:var(--accent);font-weight:700}
+/* Four-column figure that opens a page: larger, and set apart from the text below. */
+figure.fig.wide{margin:28px 0 44px}
+figure.fig.wide :is(svg,figcaption){max-width:480px}
+figure.fig.wide .fig-t{font-size:11.5px}
+figure.fig.wide figcaption{margin-top:20px}
 
 /* lists */
 .parts-l{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;max-width:640px}

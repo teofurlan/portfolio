@@ -13,7 +13,7 @@
     "parts": {
       "work": { "label": "Proyectos", "desc": "{names}." },
       "build": { "label": "Cómo se construyó este sitio", "desc": "Toda la conversación que tuve con el agente de programación mientras construía este sitio, reproducida." },
-      "ai": { "label": "Cómo construyo con IA", "desc": "El arnés que uso alrededor del agente: tareas, una bóveda de aprendizaje, exámenes de proyecto y memoria." },
+      "ai": { "label": "Cómo construyo con IA", "desc": "El arnés que uso alrededor del agente: tareas, una bóveda de aprendizaje y memoria." },
       "writing": { "label": "Escritos", "desc": "{count} artículos en DEV." },
       "about": { "label": "Sobre mí / origen 2004", "desc": "De 2004 a un brazo robótico en 2026." }
     },
@@ -26,7 +26,7 @@
     "buildLead": "Toda la conversación que tuve con el agente de programación mientras construía este sitio, reproducida. Original en español, con traducción al inglés.",
     "buildButton": "Ver la sesión de construcción",
     "aiHeading": "Cómo construyo con IA",
-    "aiLead": "El arnés que uso alrededor del agente: un flujo de trabajo que registra cada tarea, una bóveda de aprendizaje, exámenes de proyecto y memoria.",
+    "aiLead": "El arnés que uso alrededor del agente: un flujo de trabajo que registra cada tarea, una bóveda de aprendizaje y memoria.",
     "aiButton": "Leer cómo construyo con IA",
     "writingHeading": "Escritos",
     "writingSub": "en DEV",
@@ -51,14 +51,13 @@
   },
   "ai": {
     "title": "Cómo construyo con IA",
-    "description": "El arnés alrededor del agente: un flujo de trabajo que registra cada tarea, una bóveda de aprendizaje, exámenes de proyecto y memoria.",
+    "description": "El arnés alrededor del agente: un flujo de trabajo que registra cada tarea, una bóveda de aprendizaje y memoria.",
     "heading": "El arnés alrededor del agente",
-    "lead": "No me limito a darle instrucciones a un agente. Lo ejecuto dentro de un arnés: un flujo de trabajo que registra cada tarea, una bóveda de aprendizaje, exámenes de proyecto y memoria.",
-    "figureAria": "Diagrama del arnés. Un ciclo va de la solicitud al documento de la funcionalidad, al agente, a los controles, al commit y de vuelta a la solicitud. La bóveda de aprendizaje, los exámenes y la memoria son bloques laterales unidos al agente.",
+    "lead": "No me limito a darle instrucciones a un agente. Lo ejecuto dentro de un arnés: un flujo de trabajo que registra cada tarea, una bóveda de aprendizaje y memoria.",
+    "figureAria": "Diagrama del arnés. Un ciclo va de la solicitud al documento de la funcionalidad, al agente, a los controles, al commit y de vuelta a la solicitud. El agente también escribe en la bóveda de aprendizaje, y lee y escribe en la memoria.",
     "figureCaption": "FIG. 3.1 · El arnés alrededor del agente. Esquema.",
     "figureLabels": {
       "vault": "bóveda",
-      "exams": "exámenes",
       "memory": "memoria",
       "request": "solicitud",
       "featureDoc": "documento",
@@ -70,13 +69,11 @@
     "parts": [
       "Un flujo de trabajo que registra cada tarea",
       "Una bóveda de aprendizaje",
-      "Exámenes de proyecto",
       "Memoria"
     ],
     "sections": [
       { "heading": "Un flujo de trabajo que registra cada tarea", "html": "Lo llamo Organic Driven Development (ODD). Cada solicitud se autoriza, se explora y se dimensiona antes de cambiar cualquier código. El trabajo más grande recibe un documento de funcionalidad en el repositorio, <code>odd/tasks/&lt;feature&gt;.md</code>, con especificaciones numeradas que citan mi solicitud textualmente, una tabla de tareas y un registro. Luego el agente trabaja tarea por tarea, con pruebas primero cuando corresponde, hace commits de unidades de trabajo revisables e informa qué se verificó y qué no. Hacer push, abrir pull requests y publicar siguen siendo decisión mía. Podés verlo en la práctica en la <a href=\"/es/como-se-construyo/\">sesión de construcción</a> de este sitio." },
-      { "heading": "Una bóveda de aprendizaje", "html": "Guardo mis notas de aprendizaje en una bóveda de Obsidian, organizadas por proyecto. Cada proyecto funciona en uno de tres modos: aprender (learn), registrar (log) o apagado (off). Las preguntas conceptuales se convierten en notas de conceptos. La bóveda nunca copia la documentación del repositorio, así que sigue siendo un registro de lo que aprendí y no una segunda copia del código." },
-      { "heading": "Exámenes de proyecto", "html": "En los hitos, el agente escribe un examen de preguntas abiertas sobre el proyecto y califica mis respuestas. La idea es simple: quiero poder explicar el código que el agente me ayudó a escribir." },
+      { "heading": "Una bóveda de aprendizaje", "html": "Guardo mis notas de aprendizaje en una bóveda de Obsidian, organizadas por proyecto. Cuando una tarea trae una decisión, un compromiso técnico o un concepto nuevo, el agente lo documenta ahí: por qué funciona así, no solo qué cambió. Mis preguntas conceptuales se convierten en notas de conceptos, enlazadas desde los proyectos donde surgieron. Cada proyecto funciona en uno de tres modos: aprender (learn, notas completas), registrar (log, solo decisiones y conceptos) o apagado (off). La bóveda nunca copia la documentación del repositorio, así que sigue siendo un registro de lo que aprendí y no una segunda copia del código. La idea es simple: quiero poder explicar el código que el agente me ayudó a escribir." },
       { "heading": "Memoria", "html": "Uso Engram, una memoria persistente, para guardar decisiones, correcciones de errores y descubrimientos entre sesiones. Después de una pausa o de una compactación del contexto, el trabajo puede retomarse donde quedó." }
     ],
     "closingHtml": "Escribí con más detalle sobre la parte de aprendizaje: <a href=\"https://dev.to/teo_furlan/how-i-built-a-learning-system-inside-my-ai-coding-workflow-using-obsidian-fbp\" rel=\"noopener\">How I Built a Learning System Inside My AI Coding Workflow (Using Obsidian)</a> en DEV (en inglés)."
