@@ -1,14 +1,6 @@
 {
   "$comment": "Chapters and highlights for the build-session replay (odd/tasks/p4-replay.md, T5). Keyed by the first 8 characters of the session id. A chapter starts at an event id; events before the first start form a session chapter. Curation never edits text.",
   "sessions": {
-    "01a1c6e8": {
-      "chapters": [
-        { "start": "fcebf426", "title": { "en": "The brief: a portfolio that tells a story", "es": "El brief: un portfolio que cuente una historia" } },
-        { "start": "51e86813", "title": { "en": "Domain, Cloudflare and a public repo", "es": "Dominio, Cloudflare y un repo público" } },
-        { "start": "97f4b967", "title": { "en": "Photos, CV and the badge", "es": "Fotos, CV e insignia" } }
-      ],
-      "highlights": ["fcebf426"]
-    },
     "01a1cb90": {
       "chapters": [
         { "start": "5d7fe03d", "title": { "en": "P0: scaffolding from the brief", "es": "P0: el andamiaje a partir del brief" } },
