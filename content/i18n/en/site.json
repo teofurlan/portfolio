@@ -170,8 +170,8 @@
       "speaker": "speaker"
     },
     "mtds": {
-      "aria": "Planar linkage schematic with a remote center of motion point, RCM.",
-      "caption": "FIG. 1.2 · Planar linkage about a remote center of motion (RCM). Schematic, not the MTDS design.",
+      "aria": "Schematic of a double parallelogram linkage: the tool pivots about a fixed point outside the mechanism, the remote center of motion, RCM.",
+      "caption": "FIG. 1.2 · Double parallelogram that keeps the remote center of motion (RCM) fixed. Schematic, not to scale.",
       "rcm": "RCM"
     },
     "pricor": {

@@ -170,8 +170,8 @@
       "speaker": "parlante"
     },
     "mtds": {
-      "aria": "Esquema de un mecanismo plano con un punto de centro remoto de movimiento, RCM.",
-      "caption": "FIG. 1.2 · Mecanismo plano alrededor de un centro remoto de movimiento (RCM). Esquema, no el diseño de MTDS.",
+      "aria": "Esquema de un mecanismo de doble paralelogramo: la herramienta pivota alrededor de un punto fijo fuera del mecanismo, el centro remoto de movimiento, RCM.",
+      "caption": "FIG. 1.2 · Doble paralelogramo que mantiene fijo el centro remoto de movimiento (RCM). Esquema, sin escala.",
       "rcm": "RCM"
     },
     "pricor": {

@@ -29,3 +29,11 @@ Paths relative to ../mtds-brazo-robot/; doc sections in 01_Documentacion/Investi
 ## Owner decision (2026-11-11)
 
 Teo: "The repo is out of date." The CV wording is authoritative; the CV-vs-repo table above is historical. Team: "We built the robot arm as a team, didn't divide the tasks." Repos are not public.
+
+## Update 2026-12-17: double parallelogram
+
+- Teo: there was no tight deadline; the real constraint was a team trained mostly in software working in an area of engineering it did not know well. The final design fixes the RCM with a double parallelogram.
+- This supersedes the "structural fix" (linear axis, no J3) and the 6-DOF software-RCM design in the table above. "No extra motors" was about the older proposal and is not supported for this one.
+- Fusion model `prueba1` (evaluated 2026-10-26): two mirrored arms, J1 roll + J2 pitch, NEMA17 with a printed 13:1 cycloidal gearbox on each, rack-and-pinion insertion, servo wrist/roll. Pivot deviation 0.000 mm in six J1/J2 combinations up to ±25°. CAD check, not a physical measurement.
+- Assembly manual of the right fixed support (2026-11-27): four PETG parts, seven steps, left support mirrored; 2× 608ZZ, Ø8 steel shaft, dowel pins; spring and cable, 2.0 N·m to 0.54 N·m on motor 1 (the manual does not say if measured or calculated, so the site does not publish the figures).
+- Not known: whether the new arm is assembled, and whether the C++ kinematics were adapted to it. The site claims neither.

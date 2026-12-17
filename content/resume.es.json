@@ -25,8 +25,8 @@
       "name": "MTDS: Robot para entrenamiento en cirugía laparoscópica",
       "roles": ["Software de control y simulación, proyecto de investigación universitario"],
       "highlights": [
-        "Cinemática y firmware: escribí en C++ la capa de movimiento del brazo, con cinemática inversa analítica de forma cerrada validada contra el modelo CAD y control de velocidad resuelta en el espacio de la herramienta, con pruebas unitarias y sin advertencias de compilación.",
-        "Investigación: estudiamos si el centro remoto de movimiento por software que habíamos planificado era posible en el brazo construido. Cinco verificaciones numéricas independientes mostraron que no (le faltaban dos grados de libertad), así que cambiamos a tiempo la dirección del desarrollo, hacia una corrección estructural que logra los cuatro grados de libertad laparoscópicos sin motores adicionales.",
+        "Cinemática y firmware: escribí en C++ la capa de movimiento del brazo, con cinemática inversa analítica de forma cerrada validada contra el modelo CAD del primer brazo y control de velocidad resuelta en el espacio de la herramienta, con pruebas unitarias y sin advertencias de compilación.",
+        "Investigación: estudiamos si el centro remoto de movimiento por software que habíamos planificado era posible en el brazo construido. Cinco verificaciones numéricas independientes mostraron que no (le faltaban dos grados de libertad), así que cambiamos a tiempo la dirección del desarrollo, hacia un doble paralelogramo que mantiene fijo el pivote de forma mecánica y cubre los cuatro grados de libertad laparoscópicos.",
         "Simulación y herramientas: construí un simulador 3D en el navegador para que el equipo y el cliente puedan operar el brazo sin hardware, y automaticé el trabajo de ensamblaje y medición en Fusion 360 mediante su API de Python."
       ]
     }
