@@ -1,6 +1,6 @@
 ---
 title: MTDS robot arm
-summary: A low-cost robot arm for laparoscopic surgery training by teleoperation, built around a remote center of motion.
+summary: A low-cost robot arm for laparoscopic surgery training by teleoperation, built around a mechanically fixed remote center of motion.
 status: featured
 order: 2
 role: Control software and simulation (university research project)
@@ -20,7 +20,8 @@ year: 2026
 <!-- Sources: inputs/cv/resume.tex (Projects > MTDS), authoritative per Teo
 (2026-11-11: "the repo is out of date"). Problem and constraints from
 odd/evidence/mtds.md (mtds-brazo-robot repo: CONTEXTO_PROYECTO.md,
-05_hardware_electronica.md). Team: Teo, 2026-11-11: "We built the robot arm as a
+05_hardware_electronica.md). Double parallelogram: Teo, 2026-12-17, plus the
+sources listed in odd/evidence/mtds.md (Update 2026-12-17). Team: Teo, 2026-11-11: "We built the robot arm as a
 team, didn't divide the tasks"; teammates are not named. Repos are private: no
 repo link. Order 2 chosen by Teo.
 Media candidates, not copied yet: 04_Produccion/Imagenes/modelo_3d_mtds.png
@@ -29,21 +30,20 @@ Demo video brazo_robot_demo.mp4 (552 MB). -->
 
 ## Problem
 
-University settings need a low-cost, reproducible robot arm to train laparoscopic surgery by teleoperation. Laparoscopic tools pivot about a fixed point at the incision, the remote center of motion (RCM). Our plan was to hold that point in software.
+University settings need a low-cost, reproducible robot arm to train laparoscopic surgery by teleoperation. Laparoscopic tools pivot about a fixed point at the incision, the remote center of motion (RCM). Our first plan was to hold that point in software. The final design holds it mechanically, with a double parallelogram.
 
 ## Constraints
 
 - Reuse hardware that was already bought: NEMA17 stepper motors, DRV8825 drivers, a RAMPS 1.6 board, an Arduino Mega and two ESP32 boards.
-- A tight deadline and a team of three.
+- A team of three, trained mostly in software, working in an area of engineering we did not know well.
 
 ## Decisions
 
-- **Closed-form analytic inverse kinematics in C++**, with no iterative solver to tune or converge, so it fits comfortably inside the 50 Hz control loop.
-- **Tool-space resolved-rate control**, so the operator moves the instrument tip and the controller works out the joints.
-- **Research before building the constraint.** Five independent numerical checks, instead of trusting one model.
-- **Change direction in time.** When we saw the software RCM could not go further, we moved to a structural fix instead of forcing it.
-- **A browser 3D simulator**, so the team and the client can operate the arm without hardware.
-- **Automate the CAD work.** Assembly and measurements in Fusion 360 through its Python API.
+- **Check before going further.** We tested the idea of holding the fixed point in software with calculations, and saw that it was not enough on that arm.
+- **Let the mechanics hold the fixed point.** We moved to a double parallelogram: a set of bars whose shape makes the tool always turn around the same point.
+- **The operator only thinks about the tip.** They move the tip of the instrument and the software works out how to move each joint.
+- **3D-printed parts and a spring that helps.** The supports and gearboxes are printed, and the spring offsets part of the arm's weight so the motors do not do all the work.
+- **A simulator in the browser**, so the team and the client can try the arm without the hardware.
 
 ## What I owned
 
@@ -51,11 +51,13 @@ We built the arm as a team of three, without a fixed split of tasks. My focus wa
 
 ## Result
 
-- I validated the inverse kinematics against the CAD model, unit tested and warning-clean.
-- We researched whether the planned software RCM could work on the built arm. Five numerical checks showed it could not (two degrees of freedom short), so we changed the direction of development in time, toward a structural fix that reaches all four laparoscopic degrees of freedom with no extra motors.
-- I built a browser simulator so the team and the client can operate the arm without hardware.
+- I validated the motion calculations of the first arm (the inverse kinematics) against its 3D model, with automated tests.
+- Five numerical checks showed that the first plan was not possible on the built arm, so we changed in time to the double parallelogram.
+- The new design covers the four movements laparoscopy needs: tilting the tool in two directions, moving it in and out, and rotating it. In the 3D model, the fixed point did not move in any of the six positions tested.
+- The arm's support is ready to print and assemble, with a seven-step manual.
+- I built a browser simulator to operate the arm without hardware.
 
 ## What I'd change
 
 
-- I'd do that research before the hardware is bought, not after.
+- We did research before starting, but not enough. I'd do more thorough research up front and settle on a model before buying the components.

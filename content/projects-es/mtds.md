@@ -1,6 +1,6 @@
 ---
 title: Brazo robótico MTDS
-summary: Un brazo robótico de bajo costo para entrenamiento en cirugía laparoscópica por teleoperación, construido en torno a un centro remoto de movimiento.
+summary: Un brazo robótico de bajo costo para entrenamiento en cirugía laparoscópica por teleoperación, construido en torno a un centro remoto de movimiento fijado mecánicamente.
 role: Software de control y simulación (proyecto de investigación universitario)
 ownership: >-
   Construido en un equipo de tres sin reparto fijo de tareas. Mi foco fue el
@@ -12,21 +12,20 @@ ownership: >-
 
 ## Problema
 
-Los entornos universitarios necesitan un brazo robótico de bajo costo y reproducible para entrenar cirugía laparoscópica por teleoperación. Las herramientas laparoscópicas pivotan alrededor de un punto fijo en la incisión, el centro remoto de movimiento (RCM). Nuestro plan era mantener ese punto por software.
+Los entornos universitarios necesitan un brazo robótico de bajo costo y reproducible para entrenar cirugía laparoscópica por teleoperación. Las herramientas laparoscópicas pivotan alrededor de un punto fijo en la incisión, el centro remoto de movimiento (RCM). Nuestro primer plan era mantener ese punto por software. El diseño final lo mantiene de forma mecánica, con un doble paralelogramo.
 
 ## Restricciones
 
 - Reutilizar el hardware que ya estaba comprado: motores paso a paso NEMA17, drivers DRV8825, una placa RAMPS 1.6, un Arduino Mega y dos placas ESP32.
-- Una fecha límite ajustada y un equipo de tres.
+- Un equipo de tres, con una formación enfocada sobre todo en software, que trabajó en un área de la ingeniería que no conocíamos bien.
 
 ## Decisiones
 
-- **Cinemática inversa analítica de forma cerrada en C++**, sin un solver iterativo que ajustar ni que converger, de modo que cabe con holgura en el lazo de control de 50 Hz.
-- **Control de velocidad resuelta en el espacio de la herramienta**, para que quien opera mueva la punta del instrumento y el controlador calcule las articulaciones.
-- **Investigar antes de construir la restricción.** Cinco verificaciones numéricas independientes, en lugar de confiar en un solo modelo.
-- **Cambiar de dirección a tiempo.** Cuando vimos que el RCM por software no daba más, pasamos a una corrección estructural en lugar de forzarlo.
-- **Un simulador 3D en el navegador**, para que el equipo y el cliente puedan operar el brazo sin hardware.
-- **Automatizar el trabajo de CAD.** Ensamblaje y mediciones en Fusion 360 mediante su API de Python.
+- **Comprobar antes de seguir.** Pusimos a prueba con cálculos la idea de mantener el punto fijo por software, y vimos que con ese brazo no alcanzaba.
+- **Que el punto fijo lo dé la mecánica.** Pasamos a un doble paralelogramo: un juego de barras que, por su forma, hace que la herramienta gire siempre alrededor del mismo punto.
+- **Quien opera solo piensa en la punta.** Mueve la punta del instrumento y el software calcula cómo mover cada articulación.
+- **Piezas impresas en 3D y un resorte que ayuda.** Los soportes y los reductores se imprimen, y el resorte compensa parte del peso del brazo para que los motores no hagan toda la fuerza.
+- **Un simulador en el navegador**, para que el equipo y el cliente puedan probar el brazo sin tener el hardware.
 
 ## Lo que hice yo
 
@@ -34,11 +33,13 @@ Construimos el brazo en un equipo de tres, sin un reparto fijo de tareas. Mi foc
 
 ## Resultado
 
-- Validé la cinemática inversa contra el modelo CAD, con pruebas unitarias y sin advertencias de compilación.
-- Investigamos si el RCM por software planificado era posible en el brazo construido. Cinco verificaciones numéricas mostraron que no (le faltaban dos grados de libertad), así que cambiamos a tiempo la dirección del desarrollo, hacia una corrección estructural que logra los cuatro grados de libertad laparoscópicos sin motores adicionales.
-- Construí un simulador en el navegador para que el equipo y el cliente puedan operar el brazo sin hardware.
+- Validé los cálculos de movimiento del primer brazo (la cinemática inversa) contra su modelo 3D, con pruebas automáticas.
+- Cinco verificaciones numéricas mostraron que el primer plan no era posible en el brazo construido, así que cambiamos a tiempo al doble paralelogramo.
+- El nuevo diseño cubre los cuatro movimientos que pide la laparoscopia: inclinar la herramienta en dos direcciones, hacerla entrar y salir, y girarla. En el modelo 3D, el punto fijo no se movió en ninguna de las seis posiciones probadas.
+- El soporte del brazo está listo para imprimir y armar, con un manual de siete pasos.
+- Construí un simulador en el navegador para operar el brazo sin hardware.
 
 ## Lo que cambiaría
 
 
-- Haría esa investigación antes de comprar el hardware, no después.
+- Investigamos antes de empezar, pero no lo suficiente. Haría una investigación previa más exhaustiva y definiría un modelo antes de comprar los componentes.

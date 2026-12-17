@@ -44,8 +44,8 @@
       "startDate": "2026",
       "keywords": ["C++", "Python", "Fusion 360"],
       "highlights": [
-        "Kinematics and firmware: wrote the arm's motion layer in C++, with closed-form analytic inverse kinematics validated against the CAD model and tool-space resolved-rate control, unit tested and warning-clean.",
-        "Research: we studied whether the planned software Remote Center of Motion could work on the built arm. Five independent numerical checks showed it could not (it was two degrees of freedom short), so we changed the direction of development in time, toward a structural fix that reaches all four laparoscopic degrees of freedom with no extra motors.",
+        "Kinematics and firmware: wrote the arm's motion layer in C++, with closed-form analytic inverse kinematics validated against the first arm's CAD model and tool-space resolved-rate control, unit tested and warning-clean.",
+        "Research: we studied whether the planned software Remote Center of Motion could work on the built arm. Five independent numerical checks showed it could not (it was two degrees of freedom short), so we changed the direction of development in time, toward a double parallelogram that keeps the pivot fixed mechanically and covers the four laparoscopic degrees of freedom.",
         "Simulation and tooling: built a browser 3D simulator so the team and the client can operate the arm without hardware, and automated the Fusion 360 assembly and measurement work through its Python API."
       ]
     }
