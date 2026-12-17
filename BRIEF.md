@@ -89,8 +89,8 @@ as hosting). Until connected, use the `*.workers.dev` URL.
    section. Do not add other networks unless Teo is active there.
 2. **Featured work**: case-study cards → detail pages (section 6).
 3. **How this site was built**: the agent-session replay (5.3).
-4. **How I build with AI**: his harness (ODD workflow, learning vault, project
-   exams, memory) as a short essay + diagram, linking the DEV post.
+4. **How I build with AI**: his harness (ODD workflow, learning vault,
+   memory) as a short essay + diagram, linking the DEV post.
 5. **Writing**: DEV articles (list in section 6).
 6. **About**: two paragraphs + a short timeline of 4–6 milestones (from
    `resume.json`). **One** personal photo: childhood at the computer, as the

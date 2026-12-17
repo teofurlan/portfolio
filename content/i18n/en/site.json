@@ -13,7 +13,7 @@
     "parts": {
       "work": { "label": "Projects", "desc": "{names}." },
       "build": { "label": "How this site was built", "desc": "The whole conversation I had with the coding agent while building this site, replayed." },
-      "ai": { "label": "How I build with AI", "desc": "The harness I put around the agent: tasks, a learning vault, project exams and memory." },
+      "ai": { "label": "How I build with AI", "desc": "The harness I put around the agent: tasks, a learning vault and memory." },
       "writing": { "label": "Writing", "desc": "{count} posts on DEV." },
       "about": { "label": "About / origin 2004", "desc": "From 2004 to a robot arm in 2026." }
     },
@@ -26,7 +26,7 @@
     "buildLead": "The whole conversation I had with the coding agent while building this site, replayed. Original Spanish, with an English translation.",
     "buildButton": "Watch the build session",
     "aiHeading": "How I build with AI",
-    "aiLead": "The harness I put around the agent: a workflow that tracks every task, a learning vault, project exams and memory.",
+    "aiLead": "The harness I put around the agent: a workflow that tracks every task, a learning vault and memory.",
     "aiButton": "Read how I build with AI",
     "writingHeading": "Writing",
     "writingSub": "on DEV",
@@ -51,14 +51,13 @@
   },
   "ai": {
     "title": "How I build with AI",
-    "description": "The harness around the agent: a workflow that tracks every task, a learning vault, project exams and memory.",
+    "description": "The harness around the agent: a workflow that tracks every task, a learning vault and memory.",
     "heading": "The harness around the agent",
-    "lead": "I don't just prompt an agent. I run it inside a harness: a workflow that tracks every task, a learning vault, project exams and memory.",
-    "figureAria": "Diagram of the harness. A loop runs from request to feature doc to agent to checks to commit and back to request. The learning vault, exams and memory are side blocks attached to the agent.",
+    "lead": "I don't just prompt an agent. I run it inside a harness: a workflow that tracks every task, a learning vault and memory.",
+    "figureAria": "Diagram of the harness. A loop runs from request to feature doc to agent to checks to commit and back to request. The agent also writes to the learning vault, and reads and writes memory.",
     "figureCaption": "FIG. 3.1 · The harness around the agent. Schematic.",
     "figureLabels": {
       "vault": "vault",
-      "exams": "exams",
       "memory": "memory",
       "request": "request",
       "featureDoc": "feature doc",
@@ -70,13 +69,11 @@
     "parts": [
       "A workflow that tracks every task",
       "A learning vault",
-      "Project exams",
       "Memory"
     ],
     "sections": [
       { "heading": "A workflow that tracks every task", "html": "I call it Organic Driven Development (ODD). Every request is authorized, explored and sized before any code changes. Larger work gets a feature document in the repo, <code>odd/tasks/&lt;feature&gt;.md</code>, with numbered specs that quote my request verbatim, a task table and a log. The agent then works task by task, test-first where it applies, commits reviewable work units, and reports what was verified and what was not. Push, pull requests and publishing stay my decision. You can see it in practice in the <a href=\"/build-session/\">build session</a> for this site." },
-      { "heading": "A learning vault", "html": "I keep my learning notes in an Obsidian vault, organized per project. Each project runs in one of three modes: learn, log or off. Conceptual questions become concept notes. The vault never copies repo docs, so it stays a record of what I learned, not a second copy of the code." },
-      { "heading": "Project exams", "html": "At milestones the agent writes an open-answer exam about the project and grades my answers. The point is simple: I want to be able to explain the code the agent helped me write." },
+      { "heading": "A learning vault", "html": "I keep my learning notes in an Obsidian vault, organized per project. When a task brings a new decision, tradeoff or concept, the agent documents it there: why it works that way, not just what changed. My conceptual questions become concept notes, linked from the projects where they came up. Each project runs in one of three modes: learn (full notes), log (decisions and concepts only) or off. The vault never copies repo docs, so it stays a record of what I learned, not a second copy of the code. The point is simple: I want to be able to explain the code the agent helped me write." },
       { "heading": "Memory", "html": "I use Engram, a persistent memory, to save decisions, bug fixes and discoveries across sessions. After a break or a context compaction, the work can resume where it stopped." }
     ],
     "closingHtml": "I wrote about the learning part in more detail: <a href=\"https://dev.to/teo_furlan/how-i-built-a-learning-system-inside-my-ai-coding-workflow-using-obsidian-fbp\" rel=\"noopener\">How I Built a Learning System Inside My AI Coding Workflow (Using Obsidian)</a> on DEV."

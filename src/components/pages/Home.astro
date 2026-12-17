@@ -132,7 +132,7 @@ const writingHref = alternate('/writing/', lang);
         <div class="sh"><span class="bal lg fill" aria-hidden="true">3</span><h2 id="h-ai">{c.aiHeading}</h2></div>
         <p class="lead">{c.aiLead}</p>
         <ol class="parts-l" aria-label={getContent(lang).ai.partsLabel}>
-          {getContent(lang).ai.parts.map((part, i) => <li><span class="bal" aria-hidden="true">{'abcd'[i]}</span>{part}</li>)}
+          {getContent(lang).ai.parts.map((part, i) => <li><span class="bal" aria-hidden="true">{'abc'[i]}</span>{part}</li>)}
         </ol>
         <div class="links"><a class="btn" href={aiHref}>{c.aiButton}</a></div>
       </section>
