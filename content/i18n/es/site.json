@@ -2,7 +2,7 @@
   "home": {
     "title": "Teo Furlan",
     "description": "Teo Furlan construye software con agentes de IA y hardware de robótica. Entre Ríos, Argentina, disponible para trabajo remoto.",
-    "heroLine": "De mis primeras teclas a Ingeniería en Sistemas",
+    "heroLine": "Desarrollador de software y estudiante de Ingeniería en Sistemas.",
     "where": "Entre Ríos, Argentina (UTC−3) · disponible para trabajo remoto",
     "legs": [
       { "title": "Software con IA / agentes", "sub": "Socra, Pricor y el arnés con el que trabajo." },
@@ -33,12 +33,8 @@
     "writingAll": "Todos los escritos",
     "writingRss": "RSS",
     "aboutHeading": "Sobre mí",
-    "pieceAria": "Decoración: una cadena cinemática simple de tres eslabones.",
-    "pieceHeading": "La pieza de hoy",
-    "pieceText": "Un dibujo chico para el día; todas las mañanas se hace uno nuevo · ",
-    "pieceArchive": "archivo",
-    "pieceFlip": "dar vuelta ↻",
-    "pieceFlipBack": "volver ↺"
+    "photoFlip": "dar vuelta ↻",
+    "photoFlipBack": "volver ↺"
   },
   "about": {
     "title": "Sobre mí",
@@ -100,8 +96,6 @@
     "toolingHeading": "Herramientas",
     "toolingHtml": "Hecho con el arnés <a href=\"https://github.com/Gentleman-Programming/gentle-ai\">gentle-ai</a> y las skills de <a href=\"https://www.aihero.dev\">AI Hero</a>. Toda la conversación de construcción con el agente de programación está en <a href=\"/es/como-se-construyo/\">Cómo se construyó este sitio</a>.",
     "llm": "Texto editado y traducido con un LLM, pendiente de revisión. La conversación completa de la construcción está en esa página, en español.",
-    "decorationHeading": "Decoración diaria",
-    "decorationHtml": "Todos los días a las 03:00 (hora de Argentina) una tarea programada le pide a un modelo chico (Gemma, en Cloudflare Workers AI) que elija los parámetros y el título de un dibujo nuevo. El código hace el dibujo y le da un trazo de fibrón, y antes de guardarlo revisa el SVG contra una lista estricta de elementos permitidos; si algo falla, queda la pieza de ayer. La pieza se inserta en la página que recibís, así que funciona sin JavaScript, y cada una queda guardada con su prompt en el <a href=\"/es/decoracion/\">archivo</a>.",
     "feedsHeading": "Feeds",
     "feedsHtml": "<a href=\"/rss.xml\">Feed RSS de la sección de escritos</a> (en inglés)."
   },
@@ -142,13 +136,6 @@
       "stage": "Reproducción. Tocá cualquier tecla o hacé clic para pausar y leer la transcripción completa.",
       "paused": "En pausa. Estás viendo la transcripción completa."
     }
-  },
-  "decoration": {
-    "title": "Archivo de decoración",
-    "description": "Dibujos SVG diarios elegidos por un modelo chico y dibujados por código, archivados con sus prompts.",
-    "text": "Todos los días a las 03:00 (hora de Argentina) un modelo chico elige los parámetros y el título de una lámina nueva, y el código la dibuja. Cada lámina queda acá con cómo se hizo. Nadie las revisa antes de publicarse.",
-    "empty": "Todavía no hay láminas. La primera aparece después de la próxima ejecución diaria.",
-    "promptLabel": "Prompt enviado al modelo"
   },
   "resume": {
     "description": "CV de Teo Furlan: experiencia, proyectos, educación y habilidades."

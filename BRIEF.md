@@ -66,11 +66,8 @@ as hosting). Until connected, use the `*.workers.dev` URL.
   current Astro + Cloudflare adapter docs before scaffolding; do not rely on
   memory for these APIs.
 - Interactive pieces as Astro islands (framework of your choice, keep it light).
-- Daily decoration: a Worker **Cron Trigger** calls **Workers AI** (a small
-  free-tier model; confirm current free limits and which models need the paid
-  plan), validates the output and stores it in **KV** (latest + archive index;
-  use R2 only if pieces outgrow KV). The page reads the cached piece; a static
-  fallback ships with the build.
+- Daily AI decoration: removed (see `PLAN.md`, P5). The only server code is the
+  language redirect Worker on `/`.
 - Wrangler is authenticated on Teo's machine (`~/.wrangler/config` exists) but
   the binary is not on PATH: install it as a project dev dependency and run it
   through the package manager. Ask before any deploy or DNS change.
@@ -105,7 +102,7 @@ as hosting). Until connected, use the `*.workers.dev` URL.
    No separate courses section: only 3–5 courses/certificates relevant to the
    positioning go in `resume.json` `certificates` (with a verification link
    when available); everything else stays on LinkedIn.
-8. **Contact** + footer/colophon: stack, models used, how the decoration works,
+8. **Contact** + footer/colophon: stack, models used,
    and credit for the tooling: built with the **gentle-ai** harness and the
    **AI Hero** skills (links in `inputs/credits.yaml`). The colophon links
    to section 3 so the tooling credit and the raw transcript sit together.
@@ -167,19 +164,10 @@ as hosting). Until connected, use the `*.workers.dev` URL.
 - Reference tools for format ideas (do not depend on them unless useful):
   `claude-replay`, `yoavf/ai-sessions`, ThreadCast, SpecStory.
 
-### 5.4 AI-generated decoration (decided: daily + cached)
+### 5.4 AI-generated decoration (removed)
 
-- A Cron Trigger runs once a day, asks a cheap model for a decorative piece
-  in a **constrained format** (ASCII text grid of fixed size, or SVG validated
-  against a strict allowlist of elements/attributes, no scripts, no external
-  refs). Validate, sanitize, store; on any failure keep yesterday's piece.
-- Visitors never trigger model calls. No per-visit cost, no abuse surface.
-- Show provenance next to it: "Generated today by `<model>` · prompt ·
-  archive". Keep an archive page of past pieces.
-- Seed the prompts from his work (e.g. robot arm silhouettes, kinematic chains,
-  book highlights, sound waves) so it relates to the projects.
-- Optional, later: in-browser generation with Chrome's Prompt API when
-  available, falling back to the daily piece.
+Originally a daily AI-generated drawing (Cron Trigger + Workers AI + KV). Removed in favour of the
+2004 photo on the back of the hero card; see `PLAN.md` (P5).
 
 ## 6. Projects (candidates; Teo confirms the final set)
 
@@ -238,7 +226,7 @@ The site may be finished across several sessions or models. Make that safe:
   - P3 Layout + all sections with real content, responsive, accessible.
   - P4 Session replay (redaction → curation → player). **Gate:** Teo reviews
     redacted transcript before it is public.
-  - P5 Daily decoration (cron, validation, provenance, archive).
+  - P5 Daily decoration (cron, validation, provenance, archive). Later removed.
   - P6 Performance/a11y pass, PDF CV, OG images, deploy, domain.
     **Gate:** Teo approves publishing.
 - Small reviewable commits (Conventional Commits). Tests for the scripts that
@@ -254,7 +242,5 @@ The site may be finished across several sessions or models. Make that safe:
 - Every featured project has problem, ownership, decision, result, links.
 - Replay autoplays, pauses on interaction into a browsable transcript, contains
   no secrets or local paths, and shows the original Spanish.
-- Daily piece updates without visitor-triggered model calls and degrades to the
-  previous piece on failure.
 - Lighthouse ≥ 95 mobile; core content readable without JS.
 - `PLAN.md` reflects the true state at the end of every session.

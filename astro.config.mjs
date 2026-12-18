@@ -23,18 +23,16 @@ const workerEntry = () => ({
   },
 });
 
-// Mostly static site served as Workers static assets. Server code (daily
-// decoration cron, P5) is added only where needed.
+// Static site served as Workers static assets. The only server code is the
+// language redirect Worker on `/`.
 export default defineConfig({
   site: 'https://teofurlan.com',
   output: 'static',
   adapter: cloudflare({
     // Optimize images with Sharp at build time; no runtime Images binding.
     imageService: 'compile',
-    // Static build and Astro dev/preview never call Workers AI (only src/worker/entry.ts
-    // does at runtime/cron). Disabling remote bindings keeps `@cloudflare/vite-plugin`
-    // from opening a Cloudflare proxy session during `astro build` (which fails in CI
-    // without CLOUDFLARE_API_TOKEN) while preserving bindings in dist/client/wrangler.json.
+    // Disabling remote bindings keeps `@cloudflare/vite-plugin` from opening a Cloudflare
+    // proxy session during `astro build` (which fails in CI without CLOUDFLARE_API_TOKEN).
     remoteBindings: false,
   }),
   integrations: [workerEntry()],

@@ -10,7 +10,6 @@ export const staticRoutes: Record<string, string> = {
   '/resume/': '/es/cv/',
   '/colophon/': '/es/colofon/',
   '/build-session/': '/es/como-se-construyo/',
-  '/decoration/': '/es/decoracion/',
 };
 
 const WORK = { en: '/projects/', es: '/es/proyectos/' } as const;
