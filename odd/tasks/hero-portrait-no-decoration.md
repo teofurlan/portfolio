@@ -44,8 +44,10 @@ current portrait in front, the line no longer fits. Teo no longer wants the AI d
   (decoration trial output).
 - Review (RDD): not run in this session.
 
+- T4 OG cards: the photo in `public/og.png` and `public/og-es.png` replaced by the portrait (same frame,
+  caption removed), cropped from the 2048x1365 original with a one-off Pillow script.
+
 ## Follow-ups (not authorized yet)
-- `public/og.png` and `public/og-es.png` still feature the 2004 photo.
 - The `DECORATION` KV namespace in the Cloudflare account is unused and can be deleted.
 - Visual check of the flip card on mobile (200 px card).
 
