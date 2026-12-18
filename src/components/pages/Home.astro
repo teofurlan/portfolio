@@ -2,7 +2,7 @@
 /** Home page, both languages. EN and ES routes are thin wrappers around this. */
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import photo2004 from '../../../media/photos/2004_first-computer_01.jpg';
+import portrait from '../../../media/photos/2026_portrait_01.jpg';
 import AboutBlock from '../AboutBlock.astro';
 import PostList from '../PostList.astro';
 import ProjectMeta from '../ProjectMeta.astro';
@@ -14,7 +14,6 @@ import { t, type Lang } from '../../i18n/ui';
 import { fill, getContent } from '../../lib/i18n-content';
 import { hardwareProjects, showHardwareFilter } from '../../lib/hardware';
 import { featuredProjects, listedProjects } from '../../lib/projects';
-import { getResume } from '../../lib/resume';
 import { getProjects } from './data';
 
 interface Props {
@@ -32,7 +31,6 @@ const hw = hardwareProjects(all);
 const posts = await getCollection('writing');
 const workNames = featured.map((p) => p.data.title).join(', ');
 const work = (slug: string) => alternate(`/projects/${slug}/`, lang);
-const photoCaption = getResume(lang).meta.timeline.find((m) => m.photo)?.title ?? '';
 const rows = [
   { n: 1, href: '#projects', ...c.parts.work, desc: fill(c.parts.work.desc, { names: workNames }) },
   { n: 2, href: '#build', ...c.parts.build },
@@ -55,9 +53,8 @@ const writingHref = alternate('/writing/', lang);
           <p class="heroline">{c.heroLine}</p>
           <div class="flip" data-flip>
             <figure class="print herophoto face front">
-              <Image src={photo2004} alt={tr('about.photoAlt')} width={340} densities={[1, 2]} loading="eager" />
+              <Image src={portrait} alt={tr('hero.photoAlt')} width={340} densities={[1, 2]} loading="eager" />
               <button type="button" class="flip-btn tab" data-flip-to="back" hidden>{c.pieceFlip}</button>
-              <figcaption>{photoCaption}</figcaption>
             </figure>
             <div class="print face back" role="group" aria-label={c.pieceHeading} hidden>
               <svg data-piece-svg viewBox="0 0 200 120" role="img" aria-label={c.pieceAria}>
@@ -145,7 +142,7 @@ const writingHref = alternate('/writing/', lang);
 
       <section class="sheet" id="about" aria-labelledby="h-about">
         <div class="sh"><span class="bal lg fill" aria-hidden="true">5</span><h2 id="h-about">{c.aboutHeading}</h2></div>
-        <AboutBlock lang={lang} textOnly />
+        <AboutBlock lang={lang} />
       </section>
 
     </main>

@@ -53,6 +53,7 @@ const en = {
 
   'gallery.label': 'Media',
   'about.timeline': 'Timeline',
+  'hero.photoAlt': 'Portrait of Teo Furlan, smiling, wearing glasses, a white collar and a dark sweater.',
   'about.photoAlt': 'A toddler kneeling on a wooden chair, both hands on a white computer keyboard on a desk.',
   'work.overview': 'Overview',
   'posts.devEnglish': 'English',
@@ -137,6 +138,7 @@ const es: Record<UiKey, string> = {
 
   'gallery.label': 'Medios',
   'about.timeline': 'Línea de tiempo',
+  'hero.photoAlt': 'Retrato de Teo Furlan, sonriendo, con anteojos, cuello blanco y suéter oscuro.',
   'about.photoAlt': 'Un niño pequeño arrodillado sobre una silla de madera, con ambas manos sobre un teclado blanco de computadora en un escritorio.',
   'work.overview': 'Resumen',
   'posts.devEnglish': 'Inglés',
