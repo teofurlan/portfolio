@@ -47,9 +47,17 @@ current portrait in front, the line no longer fits. Teo no longer wants the AI d
 - T4 OG cards: the photo in `public/og.png` and `public/og-es.png` replaced by the portrait (same frame,
   caption removed), cropped from the 2048x1365 original with a one-off Pillow script.
 
+- PR #12 opened (Teo's request). CodeRabbit (triggered by hand, the repo is under its 10-star limit) found one
+  minor issue: the PLAN.md KV note implied deleting before deploy; qualified to "only after a successful
+  production deploy". CI (check, test, build) green, including `redact.test.ts` (the local failure is environmental).
+- KV: the local wrangler session (account `d902c153…`) only had an old `DECORATION` namespace
+  (`9ccad151…`, unbound since `a840630`); deleted with Teo's approval on 2026-12-18. The production
+  namespace (`d4f45030…`) lives in the teofurlan.com account, which the local session cannot see.
+
 ## Follow-ups (not authorized yet)
-- The `DECORATION` KV namespace in the Cloudflare account is unused and can be deleted.
+- Delete the production `DECORATION` KV namespace (`d4f45030…`) after PR #12 is merged and deployed
+  (dashboard of the teofurlan.com account, or `wrangler login` with that account).
 - Visual check of the flip card on mobile (200 px card).
 
 ## Next step
-Teo reviews the home in the browser; push/PR is Teo's decision.
+Teo merges PR #12; after the deploy, delete the production `DECORATION` KV namespace.

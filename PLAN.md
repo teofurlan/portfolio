@@ -5,7 +5,7 @@ after every task (status + commit). Phases stop at their **Gate** until Teo
 decides. Per-phase ODD specs live in `odd/tasks/`.
 
 **Current state:** P3–P4 merged to `main` (PRs #1–#4) and deployed. Featured: Socra, MTDS, Pricor; bloobert listed. Waiting on
-Teo: Spanish review, certificates, media. P5 (daily decoration, `odd/tasks/p5-decoration.md`) merged via PR #5 (`093cfaf`). The daily decoration was later removed (hero back face is now the 2004 photo; `odd/tasks/hero-portrait-no-decoration.md`); the `DECORATION` KV namespace in the Cloudflare account is unused and can be deleted. Next: P6.
+Teo: Spanish review, certificates, media. P5 (daily decoration, `odd/tasks/p5-decoration.md`) merged via PR #5 (`093cfaf`). The daily decoration was later removed (hero back face is now the 2004 photo; `odd/tasks/hero-portrait-no-decoration.md`); the production `DECORATION` KV namespace (teofurlan.com account) is still bound by the deployed Worker until this change ships; delete it only after a successful production deploy. Next: P6.
 
 ## Environment notes
 
