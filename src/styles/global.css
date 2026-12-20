@@ -528,7 +528,7 @@ details.bs-toc .bal{width:24px;height:24px;font-size:12px}
   details.bs-toc summary::before{content:"\25B8";margin-right:8px;font-size:12px}
   details.bs-toc[open] summary::before{content:"\25BE"}
   details.bs-toc a{min-height:44px;padding:8px 0}
-  .rp-bar{gap:8px}
+  .rp-bar{position:static;gap:8px}
   .rp-actions{width:100%}
   .rp-speed .btn.sm{min-width:44px}
   .rp-chap{width:100%}
