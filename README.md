@@ -29,9 +29,20 @@ pnpm check     # astro + TypeScript diagnostics
 Wrangler is a dev dependency; run it as `pnpm wrangler <command>`. Deploys
 and DNS changes need the owner's approval (see `BRIEF.md` §4).
 
-### Language redirect Worker
+### Daily decoration (P5)
 
-Pages are prerendered static assets. Only `/` runs the Worker in `src/worker/entry.ts`, which redirects
-Spanish-preferring visitors to `/es/` (see `src/lib/lang.ts`) and serves everything else from the assets binding.
+A Cron Trigger (`0 6 * * *`, 03:00 Argentina) runs `generateDaily` in `src/worker/decoration.ts`: a
+Workers AI model (Gemma) picks the parameters and titles, code draws and validates the SVG, and the
+piece goes to the `DECORATION` KV namespace. The Worker inserts it into `/` and `/es/` and renders the
+archive at `/decoration/` and `/es/decoracion/`; if KV is empty the static pages are served as built.
+Local smoke test (local KV, **real** AI binding, so it uses a few neurons; never `--remote`):
+
+```sh
+pnpm build
+pnpm wrangler dev -c dist/client/wrangler.json --test-scheduled --port 8798 --persist-to .wrangler/smoke
+curl "http://127.0.0.1:8798/cdn-cgi/handler/scheduled?cron=0+6+*+*+*"   # run the cron once
+```
+
+`pnpm exec node scripts/decoration/preview.ts` previews the code-drawn pieces without any model call.
 
 Project status and phases: [`PLAN.md`](PLAN.md).

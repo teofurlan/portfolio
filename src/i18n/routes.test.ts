@@ -12,6 +12,8 @@ describe('alternate', () => {
     expect(alternate('/about/', 'es')).toBe('/es/sobre-mi/');
     expect(alternate('/colophon/', 'es')).toBe('/es/colofon/');
     expect(alternate('/build-session/', 'es')).toBe('/es/como-se-construyo/');
+    expect(alternate('/decoration/', 'es')).toBe('/es/decoracion/');
+    expect(alternate('/es/decoracion/', 'en')).toBe('/decoration/');
   });
 
   it('maps project pages by slug', () => {

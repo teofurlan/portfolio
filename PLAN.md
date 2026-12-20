@@ -5,7 +5,7 @@ after every task (status + commit). Phases stop at their **Gate** until Teo
 decides. Per-phase ODD specs live in `odd/tasks/`.
 
 **Current state:** P3–P4 merged to `main` (PRs #1–#4) and deployed. Featured: Socra, MTDS, Pricor; bloobert listed. Waiting on
-Teo: Spanish review, certificates, media. P5 (daily decoration, `odd/tasks/p5-decoration.md`) merged via PR #5 (`093cfaf`). The daily decoration was later removed (hero back face is now the 2004 photo; `odd/tasks/hero-portrait-no-decoration.md`); the production `DECORATION` KV namespace (teofurlan.com account) is still bound by the deployed Worker until this change ships; delete it only after a successful production deploy. Next: P6.
+Teo: Spanish review, certificates, media. P5 (daily decoration, `odd/tasks/p5-decoration.md`) merged via PR #5 (`093cfaf`), was later removed (PR #12, hero back = 2004 photo), and was restored on 2026-12-20 (branch `teofurlan/hero-decoration-back`, `odd/tasks/hero-decoration-back.md`); the production `DECORATION` KV namespace was deleted, so a new one must be created in the `teofurlan.com` account and its ID set in `wrangler.jsonc` (currently `PENDING_PRODUCTION_KV_ID`) before merging. Next: P6.
 
 ## Environment notes
 
@@ -25,7 +25,7 @@ Teo: Spanish review, certificates, media. P5 (daily decoration, `odd/tasks/p5-de
   `imageService: 'compile'` (Sharp at build, strips metadata), `session: false`.
 - `wrangler.jsonc`: Worker `teofurlan`, entry
   `@astrojs/cloudflare/entrypoints/server`. Astro writes the deploy config to
-  `dist/client/wrangler.json`. (P5 once added cron, Workers AI and KV here; removed.)
+  `dist/client/wrangler.json`. P5 adds cron, Workers AI and KV here.
 - Content model (`src/content.config.ts`):
   - `projects` ← `content/projects/<slug>.md`. `status` alone publishes/hides
     (`src/lib/projects.ts`, tested). Media paths are relative to the `.md` file
@@ -51,7 +51,7 @@ Teo: Spanish review, certificates, media. P5 (daily decoration, `odd/tasks/p5-de
   `wrangler dev` ran). Unknown URLs serve the root `404.html` (`not_found_handling`), which has
   an English and a Spanish line.
 - Pages: `/`, `/work/[slug]/`, `/build-session/`, `/how-i-work/`, `/writing/`,
-  `/about/`, `/cv/`, `/colophon/`, `404`. All are unstyled
+  `/about/`, `/cv/`, `/colophon/`, `/decoration/`, `404`. All are unstyled
   stubs until P2/P3.
 
 ## Phases
@@ -146,7 +146,7 @@ Teo: Spanish review, certificates, media. P5 (daily decoration, `odd/tasks/p5-de
 | **Gate:** Teo approves publishing `transcripts/public/` | done | `0eec329` |
 | Native review of the redaction pipeline | not done: reviewer tooling failed (L26); Teo accepted the independent verification (L27) | |
 
-### P5 — Daily decoration ✅, later removed (hero portrait change; history kept below) (branch `p5-decoration`, spec `odd/tasks/p5-decoration.md`)
+### P5 — Daily decoration ✅ (branch `p5-decoration`, spec `odd/tasks/p5-decoration.md`; removed in PR #12, restored 2026-12-20 on branch `teofurlan/hero-decoration-back`)
 
 | Task | Status | Commit |
 |---|---|---|
