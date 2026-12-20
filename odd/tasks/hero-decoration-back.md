@@ -33,8 +33,10 @@ parent `69955f9^` is exactly the wanted hero state (portrait front, decoration b
 - [x] T0 Index copy, About photo, no "pending review" (inline; mechanical copy edits). Commit `6b2d52e`.
 - [x] T1 Revert the decoration removal on top of current `main` changes (delegated writer; writer
       trigger: 2+ non-trivial files and conflict resolution across 4+ files). KV id set to the
-      placeholder `PENDING_PRODUCTION_KV_ID`. Commit: see Progress.
-- [ ] T2 Set the new production KV id in `wrangler.jsonc` (inline; needs the id from Teo's browser session).
+      placeholder `PENDING_PRODUCTION_KV_ID`. Commit `909af82`.
+- [x] T2 Set the new production KV id in `wrangler.jsonc` (inline; needs the id from Teo's browser session).
+      Id `380020cfcc9845bb9f17531fb276b847` (Teo, 2026-12-20); `pnpm build` OK and the built
+      `wrangler.json` carries it.
 - [ ] T3 After merge and deploy: verify `/`, `/es/`, `/decoration/`, `/es/decoracion/` (inline).
 
 ## Acceptance criteria
@@ -56,5 +58,9 @@ parent `69955f9^` is exactly the wanted hero state (portrait front, decoration b
 - Cloudflare prompt handed to Teo for his browser session (Always Use HTTPS, www to apex 301,
   `DECORATION` KV in the teofurlan.com account).
 
+- Cloudflare changes live (curl 2026-12-20): `http://teofurlan.com/` 301 to `https://teofurlan.com/`;
+  `https://www.teofurlan.com/about/?x=1` 301 to `https://teofurlan.com/about/?x=1`;
+  `http://www.teofurlan.com/` 301 to `https://teofurlan.com/`.
+
 ## Next step
-T2: put the new production KV id in `wrangler.jsonc` when Teo sends it, then open the PR.
+Teo merges the PR; then T3 checks `/`, `/es/`, `/decoration/`, `/es/decoracion/` after the deploy.

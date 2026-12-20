@@ -18,6 +18,6 @@
   // P5 daily decoration: Workers AI picks parameters and titles, KV keeps the pieces, and the Cron
   // Trigger runs once a day at 06:00 UTC (03:00 Argentina). Visitors never trigger model calls.
   "ai": { "binding": "AI" },
-  "kv_namespaces": [{ "binding": "DECORATION", "id": "PENDING_PRODUCTION_KV_ID" }],
+  "kv_namespaces": [{ "binding": "DECORATION", "id": "380020cfcc9845bb9f17531fb276b847" }],
   "triggers": { "crons": ["0 6 * * *"] }
 }
