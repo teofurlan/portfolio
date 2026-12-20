@@ -41,29 +41,42 @@ const meta = m
         </dl>
       </section>
 
-      <nav class="bs-toc" aria-label={c.chaptersLabel}>
-        <h2 class="mono">{c.chaptersLabel}</h2>
-        <ol>
-          {replay.chapters.map((ch) => (
-            <li><a href={`#ch-${ch.n}`}><span class="bal">{ch.n}</span>{ch.title[lang]}</a></li>
-          ))}
-        </ol>
-      </nav>
+      <details class="bs-toc">
+        <summary class="mono">{c.chaptersLabel} ({replay.chapters.length})</summary>
+        <nav aria-label={c.chaptersLabel}>
+          <ol>
+            {replay.chapters.map((ch) => (
+              <li><a href={`#ch-${ch.n}`}><span class="bal">{ch.n}</span>{ch.title[lang]}</a></li>
+            ))}
+          </ol>
+        </nav>
+      </details>
 
       <section class="replay" data-replay data-mode="static" aria-label={c.transcriptLabel}
         data-l-play={c.player.play} data-l-pause={c.player.pause} data-l-restart={c.player.restart}
-        data-l-paused={c.player.paused} data-l-chapter={c.player.chapter} data-l-stage={c.player.stage}>
+        data-l-paused={c.player.paused} data-l-chapter={c.player.chapter} data-l-stage={c.player.stage}
+        data-l-browse={c.player.fullTranscript} data-l-replay-mode={c.player.backToReplay}>
         <div class="rp-bar" data-bar hidden>
-          <button type="button" class="btn sm" data-play>{c.player.play}</button>
-          <div class="rp-speed" role="group" aria-label={c.player.speed}>
-            {[1, 2, 4].map((s) => <button type="button" class="btn sm" data-speed={s} aria-pressed={s === 1 ? 'true' : 'false'}>{s}×</button>)}
+          <div class="rp-actions">
+            <button type="button" class="btn sm solid" data-play>{c.player.play}</button>
+            <button type="button" class="btn sm" data-browse>{c.player.fullTranscript}</button>
+            <div class="rp-speed" role="group" aria-label={c.player.speed}>
+              {[1, 2, 4].map((s) => <button type="button" class="btn sm" data-speed={s} aria-pressed={s === 1 ? 'true' : 'false'}>{s}×</button>)}
+            </div>
+          </div>
+          <div class="rp-chap" role="group" aria-label={c.chaptersLabel}>
+            <button type="button" class="btn sm rp-step" data-prev-ch aria-label={c.player.prevChapter}>‹</button>
+            <select class="rp-select" data-chapter-select aria-label={c.player.jumpChapter}>
+              {replay.chapters.map((ch) => <option value={ch.n}>{ch.n}. {ch.title[lang]}</option>)}
+            </select>
+            <button type="button" class="btn sm rp-step" data-next-ch aria-label={c.player.nextChapter}>›</button>
           </div>
           <label class="rp-tr" data-tr-switch hidden><input type="checkbox" data-tr-all /> {c.showTranslation}</label>
           <div class="rp-progress">
             <div class="rp-track" data-track role="slider" tabindex="0" aria-label={c.player.progress} aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
               <div class="rp-fill" data-fill></div>
             </div>
-            <div class="rp-marks" data-marks role="group" aria-label={c.chaptersLabel}></div>
+            <div class="rp-ticks" data-ticks aria-hidden="true"></div>
           </div>
           <p class="rp-now mono" data-now></p>
         </div>

@@ -14,7 +14,7 @@
     "hardwareNav": "Hardware projects",
     "hardwareLabel": "Hardware",
     "buildHeading": "How this site was built",
-    "buildLead": "The whole conversation I had with the coding agent while building this site, replayed. Original Spanish, with an English translation.",
+    "buildLead": "The real conversations I had with the coding agent while building this site, replayed in their original Spanish and English, with machine translations.",
     "buildButton": "Watch the build session",
     "aiHeading": "How I build with AI",
     "aiLead": "The harness I put around the agent: a workflow that tracks every task, a learning vault and memory.",
@@ -86,7 +86,7 @@
     ],
     "toolingHeading": "Tooling",
     "toolingHtml": "Built with the <a href=\"https://github.com/Gentleman-Programming/gentle-ai\">gentle-ai</a> harness and <a href=\"https://www.aihero.dev\">AI Hero</a> skills. The whole build conversation with the coding agent is on <a href=\"/build-session/\">How this site was built</a>.",
-    "llm": "Copy edited with an LLM. The raw build conversation is on that page, in Spanish.",
+    "llm": "Copy edited with an LLM. The raw build conversation is on that page in its original Spanish and English, with machine translations.",
     "feedsHeading": "Feeds",
     "feedsHtml": "<a href=\"/rss.xml\">RSS feed for the writing section</a>."
   },
@@ -94,7 +94,7 @@
     "title": "How this site was built",
     "description": "A replay of the real conversations between Teo Furlan and a coding agent while building this site, with the tool calls collapsed.",
     "text": "A replay of my build conversation with the agent. It arrives soon.",
-    "intro": "This is a replay of the real conversations I had with a coding agent while building this site. It plays like a video; click, scroll or press a key and it pauses and leaves you the full transcript to read at your own pace.",
+    "intro": "This is a replay of the real conversations I had with a coding agent while building this site. It starts when it enters view; pause or switch to the full transcript at any time to read at your own pace.",
     "languages": "The conversation is shown in the languages it was written in. Each message with a translation has a toggle: those translations are machine translations, labelled as such, and the originals are never edited. Tool calls and results are collapsed by default and counted as \"[n steps collapsed]\"; secrets, emails and local paths are redacted.",
     "metaLabel": "Session metadata",
     "meta": {
@@ -115,17 +115,22 @@
     "stepsCollapsed": "[{n} steps collapsed]",
     "stepsCollapsedOne": "[1 step collapsed]",
     "machineTranslation": "Machine translation",
-    "showTranslation": "Show translation",
+    "showTranslation": "Show all translations",
     "player": {
       "label": "Replay controls",
       "play": "Play",
       "pause": "Pause",
       "restart": "Replay",
+      "fullTranscript": "Full transcript",
+      "backToReplay": "Replay mode",
       "speed": "Speed",
+      "prevChapter": "Previous chapter",
+      "nextChapter": "Next chapter",
+      "jumpChapter": "Jump to chapter",
       "progress": "Replay progress",
       "chapter": "Chapter {n}: {title}",
-      "stage": "Replay. Press any key or click to pause and read the full transcript.",
-      "paused": "Paused. Browsing the full transcript."
+      "stage": "Replay stage. Click or press Enter to pause and read the full transcript.",
+      "paused": "Browsing the full transcript."
     }
   },
   "resume": {

@@ -18,7 +18,7 @@ Synced from `src/styles/global.css` (the only design source). One token set, two
 | `--on-accent` | `#ffffff` | `#0a1a33` | Text on accent |
 | `--link` | `#0a3b78` | `#9cc4ff` | Links |
 | `--focus` | `#0a3b78` | `#ffd089` | Focus ring |
-| `--plate-on` | `#ecc9ae` | `#46391f` | Active plate fill |
+| `--plate-on` | `#f3d7c0` | `#46391f` | Active plate fill |
 | `--grid` | `rgba(29,44,71,.14)` | `rgba(127,166,220,.13)` | Drafting grid |
 | `--matte` | `#f6f0de` | `#efe7d2` | Photo matte |
 

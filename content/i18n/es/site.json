@@ -14,7 +14,7 @@
     "hardwareNav": "Proyectos de hardware",
     "hardwareLabel": "Hardware",
     "buildHeading": "Cómo se construyó este sitio",
-    "buildLead": "Toda la conversación que tuve con el agente de programación mientras construía este sitio, reproducida. Original en español, con traducción al inglés.",
+    "buildLead": "Las conversaciones reales que tuve con el agente de programación mientras construía este sitio, reproducidas en sus idiomas originales (español e inglés), con traducciones automáticas.",
     "buildButton": "Ver la sesión de construcción",
     "aiHeading": "Cómo construyo con IA",
     "aiLead": "El arnés que uso alrededor del agente: un flujo de trabajo que registra cada tarea, una bóveda de aprendizaje y memoria.",
@@ -86,7 +86,7 @@
     ],
     "toolingHeading": "Herramientas",
     "toolingHtml": "Hecho con el arnés <a href=\"https://github.com/Gentleman-Programming/gentle-ai\">gentle-ai</a> y las skills de <a href=\"https://www.aihero.dev\">AI Hero</a>. Toda la conversación de construcción con el agente de programación está en <a href=\"/es/como-se-construyo/\">Cómo se construyó este sitio</a>.",
-    "llm": "Texto editado y traducido con un LLM, pendiente de revisión. La conversación completa de la construcción está en esa página, en español.",
+    "llm": "Texto editado y traducido con un LLM, pendiente de revisión. La conversación completa de la construcción está en esa página en sus idiomas originales, con traducciones automáticas.",
     "feedsHeading": "Feeds",
     "feedsHtml": "<a href=\"/rss.xml\">Feed RSS de la sección de escritos</a> (en inglés)."
   },
@@ -94,7 +94,7 @@
     "title": "Cómo se construyó este sitio",
     "description": "Una reproducción de las conversaciones reales entre Teo Furlan y un agente de código mientras se construía este sitio, con las llamadas a herramientas colapsadas.",
     "text": "Una reproducción de mi conversación de construcción con el agente. Llega pronto.",
-    "intro": "Esta es una reproducción de las conversaciones reales que tuve con un agente de código mientras construía este sitio. Se reproduce como un video; hacé clic, desplazate o tocá una tecla y se pausa, y te queda la transcripción completa para leer a tu ritmo.",
+    "intro": "Esta es una reproducción de las conversaciones reales que tuve con un agente de código mientras construía este sitio. Arranca cuando entra en pantalla; pausá o pasá a la transcripción completa en cualquier momento para leer a tu ritmo.",
     "languages": "La conversación se muestra en los idiomas en que se escribió. Cada mensaje con traducción tiene un interruptor: esas traducciones son traducciones automáticas, rotuladas como tales, y los originales nunca se editan. Las llamadas a herramientas y sus resultados están colapsados por defecto y se cuentan como \"[n pasos colapsados]\"; los secretos, los emails y las rutas locales están redactados.",
     "metaLabel": "Metadatos de las sesiones",
     "meta": {
@@ -115,17 +115,22 @@
     "stepsCollapsed": "[{n} pasos colapsados]",
     "stepsCollapsedOne": "[1 paso colapsado]",
     "machineTranslation": "Traducción automática",
-    "showTranslation": "Mostrar traducción",
+    "showTranslation": "Mostrar traducciones",
     "player": {
       "label": "Controles de la reproducción",
       "play": "Reproducir",
       "pause": "Pausar",
       "restart": "Volver a reproducir",
+      "fullTranscript": "Ver completa",
+      "backToReplay": "Modo replay",
       "speed": "Velocidad",
+      "prevChapter": "Capítulo anterior",
+      "nextChapter": "Capítulo siguiente",
+      "jumpChapter": "Ir al capítulo",
       "progress": "Progreso de la reproducción",
       "chapter": "Capítulo {n}: {title}",
-      "stage": "Reproducción. Tocá cualquier tecla o hacé clic para pausar y leer la transcripción completa.",
-      "paused": "En pausa. Estás viendo la transcripción completa."
+      "stage": "Reproducción. Hacé clic o presioná Enter para pausar y leer la transcripción completa.",
+      "paused": "Viendo la transcripción completa."
     }
   },
   "resume": {

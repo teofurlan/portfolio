@@ -3,16 +3,16 @@
   "sessions": {
     "01a1cb90": {
       "chapters": [
-        { "start": "5d7fe03d", "title": { "en": "P0: scaffolding from the brief", "es": "P0: el andamiaje a partir del brief" } },
-        { "start": "cb8a6ddd", "title": { "en": "P1: content and the gaps", "es": "P1: contenido y huecos" } },
-        { "start": "c2cbeb27", "title": { "en": "P2: choosing a visual direction", "es": "P2: elegir una dirección visual" } },
-        { "start": "20a4993c", "title": { "en": "Exploded index chosen", "es": "Se elige el índice explotado" } }
+        { "start": "5d7fe03d", "title": { "en": "Scaffolding from the brief", "es": "Andamiaje a partir del brief" } },
+        { "start": "cb8a6ddd", "title": { "en": "Content and verified gaps", "es": "Contenido y huecos verificados" } },
+        { "start": "c2cbeb27", "title": { "en": "Choosing a visual direction", "es": "Elegir una dirección visual" } },
+        { "start": "20a4993c", "title": { "en": "Exploded index chosen", "es": "Se elige el índice desplegado" } }
       ],
       "highlights": ["20a4993c"]
     },
     "01a1cf3a": {
       "chapters": [
-        { "start": "c39990ed", "title": { "en": "P3: building the pages", "es": "P3: construir las páginas" } },
+        { "start": "c39990ed", "title": { "en": "Building the pages", "es": "Construir las páginas" } },
         { "start": "e18ffe29", "title": { "en": "First review round", "es": "Primera ronda de revisión" } },
         { "start": "0ad3fe45", "title": { "en": "Scroll, PDFs and the resume", "es": "Scroll, PDFs y el CV" } }
       ],
@@ -21,14 +21,14 @@
     "01a1d1ea": {
       "chapters": [
         { "start": "21d5af80", "title": { "en": "Mobile header polish", "es": "Ajustes del encabezado en el celular" } },
-        { "start": "a0ffefa7", "title": { "en": "Voseo, tone and tables", "es": "Voseo, tono y tablas" } },
+        { "start": "a0ffefa7", "title": { "en": "Spanish voice, tone and tables", "es": "Voz en español, tono y tablas" } },
         { "start": "f40ecbb7", "title": { "en": "Checking claims, then ready to deploy", "es": "Verificar afirmaciones y listo para publicar" } }
       ],
       "highlights": ["f40ecbb7"]
     },
     "01a1d2b3": {
       "chapters": [
-        { "start": "3ef1fe58", "title": { "en": "P4: redaction and the favicon", "es": "P4: redacción y el favicon" } }
+        { "start": "3ef1fe58", "title": { "en": "Redaction and the favicon", "es": "Redacción de secretos y el favicon" } }
       ],
       "highlights": ["3ef1fe58"]
     }
