@@ -34,26 +34,28 @@ document.querySelectorAll<HTMLElement>('[data-email]').forEach((src) => {
   const status = a.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
   if (!b || !navigator.clipboard?.writeText) return;
   const label = b.textContent;
+  let resetTimer = 0;
   b.hidden = false;
   b.addEventListener('click', () => {
+    const scheduleReset = (delay: number) => {
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        b.textContent = label;
+        if (status) status.textContent = '';
+      }, delay);
+    };
     navigator.clipboard.writeText(addr).then(
       () => {
         const msg = b.dataset.copied ?? 'Copied';
         b.textContent = msg;
         if (status) status.textContent = msg;
-        setTimeout(() => {
-          b.textContent = label;
-          if (status) status.textContent = '';
-        }, 1600);
+        scheduleReset(1600);
       },
       () => {
         const msg = b.dataset.copyFailed ?? 'Copy failed';
         b.textContent = msg;
         if (status) status.textContent = msg;
-        setTimeout(() => {
-          b.textContent = label;
-          if (status) status.textContent = '';
-        }, 2000);
+        scheduleReset(2000);
       },
     );
   });

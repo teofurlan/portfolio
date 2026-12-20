@@ -22,6 +22,9 @@ const c = getContent(lang).colophon;
     <p set:html={c.toolingHtml} />
     <p>{c.llm}</p>
 
+    <h2>{c.decorationHeading}</h2>
+    <p set:html={c.decorationHtml} />
+
     <h2>{c.feedsHeading}</h2>
     <p set:html={c.feedsHtml} />
   </div>

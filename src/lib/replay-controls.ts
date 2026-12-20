@@ -44,3 +44,8 @@ export function liveAnnouncement(opts: { prevChapter: string; nextChapter: strin
   if (opts.nextChapter && opts.nextChapter !== opts.prevChapter) return opts.nextChapter;
   return null;
 }
+
+/** Preserve an explicit browse-mode chapter selection when re-entering player mode; fall back to viewport scan otherwise. */
+export function resolveReplayStartIndex(explicitTarget: number | null, firstInViewIdx: number): number {
+  return explicitTarget !== null ? explicitTarget : firstInViewIdx;
+}

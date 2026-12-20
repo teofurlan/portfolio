@@ -8,7 +8,7 @@
  *  - prefers-reduced-motion: starts paused as the full transcript; Play reveals items without typing.
  */
 import { truncateHtml } from '../lib/markdown';
-import { chapterIndexAt, liveAnnouncement, sliderIndexFromClientX, stepChapter } from '../lib/replay-controls';
+import { chapterIndexAt, liveAnnouncement, resolveReplayStartIndex, sliderIndexFromClientX, stepChapter } from '../lib/replay-controls';
 
 const root = document.querySelector<HTMLElement>('[data-replay]');
 if (root) init(root);
@@ -56,6 +56,7 @@ function init(root: HTMLElement) {
   let announcedChapter = '';
   let userInteracted = false;
   let activePointerId: number | null = null;
+  let browseTarget: number | null = null;
 
   const typeMs = (i: number) => (pres[i] && full[i] ? Math.min((full[i].length / 45) * 1000, 12000) : 0);
   const dwellMs = (i: number) => (pres[i] ? 600 : items[i].dataset.chapter ? 700 : 350);
@@ -163,11 +164,12 @@ function init(root: HTMLElement) {
   }
 
   function play() {
-    if (idx >= N) idx = 0;
     if (mode === 'browse') {
-      idx = firstInView();
+      idx = resolveReplayStartIndex(browseTarget, firstInView());
+      browseTarget = null;
       setMode('player');
     }
+    if (idx >= N) idx = 0;
     seek(idx);
     setPlaying(true);
     loop();
@@ -182,6 +184,7 @@ function init(root: HTMLElement) {
   /** Leave player mode: show the whole transcript with the current item in view. */
   function toBrowse(keepPosition = true) {
     if (mode !== 'player') return;
+    browseTarget = null;
     const hadFocus = stage.contains(document.activeElement);
     pause();
     const current = items[Math.min(idx, N - 1)];
@@ -203,7 +206,8 @@ function init(root: HTMLElement) {
 
   function toPlayerPaused() {
     if (mode === 'player') return;
-    idx = firstInView();
+    idx = resolveReplayStartIndex(browseTarget, firstInView());
+    browseTarget = null;
     setMode('player');
     seek(idx);
     pause();
@@ -218,14 +222,16 @@ function init(root: HTMLElement) {
     const ch = chapters.find((c) => c.n === chNum);
     if (ch) {
       idx = ch.i;
+      browseTarget = ch.i;
       render();
+      setPlaying(false);
     }
     target.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
     return true;
   }
 
   function firstInView(): number {
-    const top = bar.getBoundingClientRect().bottom;
+    const top = Math.max(0, bar.getBoundingClientRect().bottom);
     const i = items.findIndex((el) => el.getBoundingClientRect().bottom > top + 4);
     return i < 0 ? 0 : i;
   }
@@ -235,10 +241,13 @@ function init(root: HTMLElement) {
     const wasPlaying = playing;
     if (mode === 'browse') {
       idx = Math.max(0, Math.min(i, N - 1));
+      browseTarget = idx;
       render();
+      setPlaying(false);
       items[idx]?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
       return;
     }
+    browseTarget = null;
     seek(i);
     if (wasPlaying) {
       setPlaying(true);

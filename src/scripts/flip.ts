@@ -1,7 +1,7 @@
 /**
- * Hero photo card: the 2004 photo lives on its back. Without JS only the
- * front photo shows (the back stays hidden). The face out of view is inert, so its
- * button never takes focus; focus follows the flip.
+ * Hero photo card: the decoration piece lives on its back. Without JS only the
+ * photo shows (the back stays hidden). The face out of view is inert, so its
+ * link and button never take focus; focus follows the flip.
  */
 document.querySelectorAll<HTMLElement>('[data-flip]').forEach((card) => {
   const front = card.querySelector<HTMLElement>('.front');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chapterIndexAt, liveAnnouncement, sliderIndexFromClientX, stepChapter } from './replay-controls';
+import { chapterIndexAt, liveAnnouncement, resolveReplayStartIndex, sliderIndexFromClientX, stepChapter } from './replay-controls';
 
 const chapters = [
   { i: 0, n: '1', title: 'Scaffolding' },
@@ -60,5 +60,16 @@ describe('liveAnnouncement', () => {
     expect(liveAnnouncement({ prevChapter: 'Chapter 1', nextChapter: 'Chapter 1', modeText: 'Paused. Browsing the full transcript.' })).toBe(
       'Paused. Browsing the full transcript.',
     );
+  });
+});
+
+describe('resolveReplayStartIndex', () => {
+  it('preserves an explicit browse-mode target even when firstInView returns 0', () => {
+    expect(resolveReplayStartIndex(12, 0)).toBe(12);
+    expect(resolveReplayStartIndex(0, 8)).toBe(0);
+  });
+
+  it('falls back to firstInView when no explicit target was selected', () => {
+    expect(resolveReplayStartIndex(null, 8)).toBe(8);
   });
 });
