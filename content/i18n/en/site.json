@@ -6,17 +6,8 @@
     "where": "Entre Ríos, Argentina (UTC−3) · open to remote",
     "legs": [
       { "title": "Software with AI / agents", "sub": "Socra, Pricor, and the harness I work in." },
-      { "title": "Hardware", "sub": "I mainly build software, but I'm very interested in robotics and IoT; I believe they are the future." }
+      { "title": "Hardware", "sub": "MTDS surgical robot arm (C++ kinematics & simulation), built on an electromechanical foundation." }
     ],
-    "partsCaption": "Parts list · the page in five items",
-    "partsHead": ["Item", "Part", "Description"],
-    "parts": {
-      "work": { "label": "Projects", "desc": "{names}." },
-      "build": { "label": "How this site was built", "desc": "The whole conversation I had with the coding agent while building this site, replayed." },
-      "ai": { "label": "How I build with AI", "desc": "The harness I put around the agent: tasks, a learning vault and memory." },
-      "writing": { "label": "Writing", "desc": "{count} posts on DEV." },
-      "about": { "label": "About / origin 2004", "desc": "From 2004 to a robot arm in 2026." }
-    },
     "workHeading": "Projects",
     "sheets": "Sheets 1.1 – 1.{n}",
     "moreHeading": "More projects",

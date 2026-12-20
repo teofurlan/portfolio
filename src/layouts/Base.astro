@@ -95,8 +95,9 @@ const links = nav.map((n) => ({ path: alternate(n.href, lang), href: alternate(n
     <header class="top">
       <div class="in">
         <a class="brand" href={home}>{site.name}</a>
-        <ContactList label="contact.label" lang={lang} />
-        <button type="button" class="tgl" id="theme" aria-pressed="false" hidden><span class="sw" aria-hidden="true"></span>{tr('theme.toggle')}</button>
+        <button type="button" class="m-contact-btn" id="contact-toggle" aria-expanded="false" aria-controls="hdr-contact" hidden>{tr('contact.label')}</button>
+        <ContactList id="hdr-contact" label="contact.label" lang={lang} />
+        <button type="button" class="tgl" id="theme" aria-pressed="false" hidden><span class="sw" aria-hidden="true"></span><span class="tgl-lbl">{tr('theme.toggle')}</span></button>
         <a class="langsw" href={hrefOther} hreflang={other} lang={other} data-lang={other}>{ui[other]['lang.name']}</a>
         <nav aria-label={tr('nav.main')} class="mainnav-wrap">
           <ul class="mainnav">

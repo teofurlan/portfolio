@@ -6,17 +6,8 @@
     "where": "Entre Ríos, Argentina (UTC−3) · disponible para trabajo remoto",
     "legs": [
       { "title": "Software con IA / agentes", "sub": "Socra, Pricor y el arnés con el que trabajo." },
-      { "title": "Hardware", "sub": "Aunque me dedico principalmente al software, me interesan mucho la robótica y el IoT, y creo que son el futuro." }
+      { "title": "Hardware", "sub": "Brazo robótico quirúrgico MTDS (cinemática en C++ y simulación), sobre base electromecánica." }
     ],
-    "partsCaption": "Lista de piezas · la página en cinco puntos",
-    "partsHead": ["Ítem", "Pieza", "Descripción"],
-    "parts": {
-      "work": { "label": "Proyectos", "desc": "{names}." },
-      "build": { "label": "Cómo se construyó este sitio", "desc": "Toda la conversación que tuve con el agente de programación mientras construía este sitio, reproducida." },
-      "ai": { "label": "Cómo construyo con IA", "desc": "El arnés que uso alrededor del agente: tareas, una bóveda de aprendizaje y memoria." },
-      "writing": { "label": "Escritos", "desc": "{count} artículos en DEV." },
-      "about": { "label": "Sobre mí / origen 2004", "desc": "De 2004 a un brazo robótico en 2026." }
-    },
     "workHeading": "Proyectos",
     "sheets": "Hojas 1.1 – 1.{n}",
     "moreHeading": "Más proyectos",

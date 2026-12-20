@@ -29,6 +29,7 @@ const en = {
   'contact.resumePdf': 'Resume (PDF)',
   'contact.copyEmail': 'Copy email',
   'contact.copied': 'Copied',
+  'contact.copyFailed': 'Copy failed',
 
   'footer.builtWith': 'Built with the {gentle} harness and {aihero} skills',
   'footer.llm': 'Copy edited with an LLM. You can read the {here}, in Spanish.',
@@ -114,6 +115,7 @@ const es: Record<UiKey, string> = {
   'contact.resumePdf': 'CV (PDF)',
   'contact.copyEmail': 'Copiar correo',
   'contact.copied': 'Copiado',
+  'contact.copyFailed': 'No se pudo copiar',
 
   'footer.builtWith': 'Hecho con el arnés {gentle} y las skills de {aihero}',
   'footer.llm': 'Traducido con un LLM y pendiente de revisión. Podés leer la {here}, en español.',
