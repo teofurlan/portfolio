@@ -64,3 +64,9 @@ parent `69955f9^` is exactly the wanted hero state (portrait front, decoration b
 
 ## Next step
 Teo merges the PR; then T3 checks `/`, `/es/`, `/decoration/`, `/es/decoracion/` after the deploy.
+
+## Log
+- 2026-12-20: Teo: "yo nací en el 2003, no en el 2004, así que empezaron en el 2003". Chose "photo stays
+  in 2004, add a 2003 birth entry". Timeline starts with 2003 "Born." / "Nací.", rail and About
+  description say 2003. `pnpm test` 364/364, `pnpm check` 0 errors, build 25 pages. Commit `111f2ef`.
+- PR #13 opened: https://github.com/teofurlan/portfolio/pull/13
