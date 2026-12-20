@@ -1,5 +1,5 @@
 ---
-/** FIG 1.3 for pricor. Strokes .d are drawn by src/scripts/fx.ts; fully drawn without JS. */
+/** FIG 1.3 for pricor: 3-tier confidence cascade into exact engine. Strokes .d are drawn by src/scripts/fx.ts; fully drawn without JS. */
 import { getContent } from '../../lib/i18n-content';
 import type { Lang } from '../../i18n/ui';
 
@@ -10,26 +10,30 @@ const { lang = 'en' } = Astro.props;
 const f = getContent(lang).figures.pricor;
 ---
 <figure class="fig">
-  <svg viewBox="0 0 280 170" role="img" aria-label={f.aria}>
-    <rect class="d" pathLength="1" style="--i:0" x="10" y="26" width="70" height="34"/>
-    <path class="d b" pathLength="1" style="--i:1" d="M80 43H105M99 38l6 5-6 5"/>
-    <rect class="d" pathLength="1" style="--i:2" x="105" y="26" width="70" height="34"/>
-    <path class="d b" pathLength="1" style="--i:3" d="M175 43H200M194 38l6 5-6 5"/>
-    <rect class="d" pathLength="1" style="--i:4" x="200" y="26" width="70" height="34"/>
-    <path class="d b" pathLength="1" style="--i:5" d="M235 60V106M230 100l5 6 5-6"/>
-    <rect class="d" pathLength="1" style="--i:6" x="200" y="106" width="70" height="34"/>
-    <path class="d b" pathLength="1" style="--i:7" d="M200 123H175M181 118l-6 5 6 5"/>
-    <rect class="d" pathLength="1" style="--i:8" x="105" y="106" width="70" height="34"/>
-    <text class="fig-t" x="45" y="47" text-anchor="middle">{f.list}</text>
-    <text class="fig-t" x="140" y="47" text-anchor="middle">{f.model}</text>
-    <text class="fig-t bl" x="235" y="47" text-anchor="middle">{f.you}</text>
-    <text class="fig-t" x="235" y="127" text-anchor="middle">{f.engine}</text>
-    <text class="fig-t" x="140" y="127" text-anchor="middle">{f.catalog}</text>
-    <text class="fig-t s" x="45" y="19" text-anchor="middle">{f.listSub}</text>
-    <text class="fig-t s" x="140" y="19" text-anchor="middle">{f.modelSub}</text>
-    <text class="fig-t s" x="235" y="19" text-anchor="middle">{f.youSub}</text>
-    <text class="fig-t s" x="235" y="155" text-anchor="middle">{f.engineSub}</text>
-    <text class="fig-t s" x="140" y="155" text-anchor="middle">{f.catalogSub}</text>
+  <svg viewBox="0 0 314 184" role="img" aria-label={f.aria}>
+    <rect class="d" pathLength="1" style="--i:0" x="4" y="70" width="80" height="44"/>
+    <path class="d" pathLength="1" style="--i:1" d="M84 92H94M94 32V152M94 32H104M94 92H104M94 152H104"/>
+    <rect class="d" pathLength="1" style="--i:2" x="104" y="14" width="82" height="36"/>
+    <path class="st" d="M145 50V74"/>
+    <rect class="d" pathLength="1" style="--i:3" x="104" y="74" width="82" height="36"/>
+    <path class="st" d="M145 110V134"/>
+    <rect class="d b" pathLength="1" style="--i:4" x="104" y="134" width="82" height="36"/>
+    <path class="d b" pathLength="1" style="--i:5" d="M186 32H198V152H186M186 92H198M198 56H210M204 51l6 5-6 5"/>
+    <rect class="d" pathLength="1" style="--i:6" x="210" y="34" width="100" height="44"/>
+    <path class="d b" pathLength="1" style="--i:7" d="M260 78V118M255 112l5 6 5-6"/>
+    <rect class="d" pathLength="1" style="--i:8" x="210" y="118" width="100" height="44"/>
+    <text class="fig-t" x="44" y="89" text-anchor="middle">{f.list}</text>
+    <text class="fig-t s" x="44" y="104" text-anchor="middle">{f.listSub}</text>
+    <text class="fig-t" x="145" y="30" text-anchor="middle">{f.laya}</text>
+    <text class="fig-t s" x="145" y="43" text-anchor="middle">{f.layaSub}</text>
+    <text class="fig-t" x="145" y="90" text-anchor="middle">{f.gemma}</text>
+    <text class="fig-t s" x="145" y="103" text-anchor="middle">{f.gemmaSub}</text>
+    <text class="fig-t bl" x="145" y="150" text-anchor="middle">{f.you}</text>
+    <text class="fig-t s" x="145" y="163" text-anchor="middle">{f.youSub}</text>
+    <text class="fig-t" x="260" y="53" text-anchor="middle">{f.engine}</text>
+    <text class="fig-t s" x="260" y="68" text-anchor="middle">{f.engineSub}</text>
+    <text class="fig-t" x="260" y="137" text-anchor="middle">{f.catalog}</text>
+    <text class="fig-t s" x="260" y="152" text-anchor="middle">{f.catalogSub}</text>
   </svg>
   <figcaption>{f.caption}</figcaption>
 </figure>

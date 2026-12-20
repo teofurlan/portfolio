@@ -2,11 +2,13 @@
  * Session replay player (loaded only on the build-session pages).
  * Progressive enhancement over the server-rendered transcript:
  *  - no JS: the full transcript is already there;
- *  - JS: messages appear one by one with a typing effect, with play/pause, speed and a chapter progress bar;
- *  - any click, wheel, touch or key inside the stage pauses and switches to the full browsable transcript;
- *  - prefers-reduced-motion: starts as the static transcript (paused); Play reveals items without typing.
+ *  - JS: starts playing once the stage enters view, with Play/Pause, explicit Full-transcript toggle,
+ *    speed controls, chapter select + Prev/Next, and a pointer-hardened progress slider;
+ *  - deliberate click or Enter/Space on the stage (never accidental scroll/touch) pauses into browse mode;
+ *  - prefers-reduced-motion: starts paused as the full transcript; Play reveals items without typing.
  */
 import { truncateHtml } from '../lib/markdown';
+import { chapterIndexAt, liveAnnouncement, resolveReplayStartIndex, sliderIndexFromClientX, stepChapter } from '../lib/replay-controls';
 
 const root = document.querySelector<HTMLElement>('[data-replay]');
 if (root) init(root);
@@ -15,14 +17,19 @@ function init(root: HTMLElement) {
   const bar = root.querySelector<HTMLElement>('[data-bar]')!;
   const stage = root.querySelector<HTMLElement>('[data-stage]')!;
   const playBtn = root.querySelector<HTMLButtonElement>('[data-play]')!;
+  const browseBtn = root.querySelector<HTMLButtonElement>('[data-browse]')!;
   const speedBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-speed]')];
+  const prevChBtn = root.querySelector<HTMLButtonElement>('[data-prev-ch]')!;
+  const nextChBtn = root.querySelector<HTMLButtonElement>('[data-next-ch]')!;
+  const chapterSelect = root.querySelector<HTMLSelectElement>('[data-chapter-select]')!;
   const track = root.querySelector<HTMLElement>('[data-track]')!;
   const fill = root.querySelector<HTMLElement>('[data-fill]')!;
-  const marks = root.querySelector<HTMLElement>('[data-marks]')!;
+  const ticks = root.querySelector<HTMLElement>('[data-ticks]')!;
   const now = root.querySelector<HTMLElement>('[data-now]')!;
   const live = root.querySelector<HTMLElement>('[data-live]')!;
   const trSwitch = root.querySelector<HTMLElement>('[data-tr-switch]')!;
   const trAll = root.querySelector<HTMLInputElement>('[data-tr-all]')!;
+  const tocDetails = document.querySelector<HTMLDetailsElement>('details.bs-toc');
   const stageLabel = root.dataset.lStage ?? '';
   const items = [...root.querySelectorAll<HTMLElement>('[data-seq]')];
   const L = root.dataset;
@@ -35,17 +42,21 @@ function init(root: HTMLElement) {
   const pres = items.map((el) => el.querySelector<HTMLElement>('.orig'));
   const isMd = pres.map((p) => p?.hasAttribute('data-md') ?? false);
   const fullHtml = pres.map((p, i) => (isMd[i] ? (p?.innerHTML ?? '') : ''));
-  const full = pres.map((p) => p?.textContent ?? ''); // plain text (typing length, live region)
+  const full = pres.map((p) => p?.textContent ?? '');
   const chapters = items.flatMap((el, i) => (el.dataset.chapter ? [{ i, n: el.dataset.chapter, title: el.dataset.title ?? '' }] : []));
   const chapterText = (n: string, title: string) => (L.lChapter ?? '').replace('{n}', n).replace('{title}', title);
 
   let mode: 'player' | 'browse' = 'browse';
   let playing = false;
   let speed = 1;
-  let idx = 0; // item being revealed (all before it are complete)
-  let elapsed = 0; // ms of replay time spent on item idx
+  let idx = 0;
+  let elapsed = 0;
   let last = 0;
   let raf = 0;
+  let announcedChapter = '';
+  let userInteracted = false;
+  let activePointerId: number | null = null;
+  let browseTarget: number | null = null;
 
   const typeMs = (i: number) => (pres[i] && full[i] ? Math.min((full[i].length / 45) * 1000, 12000) : 0);
   const dwellMs = (i: number) => (pres[i] ? 600 : items[i].dataset.chapter ? 700 : 350);
@@ -53,6 +64,8 @@ function init(root: HTMLElement) {
   function setMode(next: 'player' | 'browse') {
     mode = next;
     root.dataset.mode = next;
+    browseBtn.textContent = next === 'player' ? (L.lBrowse ?? 'Full transcript') : (L.lReplayMode ?? 'Replay mode');
+    browseBtn.setAttribute('aria-pressed', String(next === 'browse'));
     if (next === 'player') {
       stage.setAttribute('tabindex', '0');
       stage.setAttribute('role', 'region');
@@ -79,12 +92,10 @@ function init(root: HTMLElement) {
     el.classList.toggle('typing', !done);
   }
 
-  // The live region holds only the message being played now.
-  function announce(i: number) {
-    const el = items[i];
-    if (el.dataset.who) live.textContent = `${el.dataset.who}: ${full[i]}`;
-    else if (el.dataset.title) live.textContent = el.dataset.title;
-    else live.textContent = '';
+  function announce(nextChapter: string, modeText?: string) {
+    const msg = liveAnnouncement({ prevChapter: announcedChapter, nextChapter, modeText });
+    if (nextChapter) announcedChapter = nextChapter;
+    if (msg) live.textContent = msg;
   }
 
   function render() {
@@ -92,9 +103,15 @@ function init(root: HTMLElement) {
     track.setAttribute('aria-valuemax', String(N));
     track.setAttribute('aria-valuenow', String(at));
     fill.style.width = `${(at / N) * 100}%`;
-    const ch = [...chapters].reverse().find((c) => c.i <= Math.min(idx, N - 1));
-    now.textContent = ch ? chapterText(ch.n, ch.title) : '';
-    track.setAttribute('aria-valuetext', now.textContent);
+    const chIdx = chapterIndexAt(chapters, Math.min(idx, N - 1));
+    const ch = chIdx >= 0 ? chapters[chIdx] : undefined;
+    const label = ch ? chapterText(ch.n, ch.title) : '';
+    now.textContent = label;
+    track.setAttribute('aria-valuetext', label);
+    if (ch) chapterSelect.value = ch.n;
+    prevChBtn.disabled = chIdx <= 0;
+    nextChBtn.disabled = chIdx < 0 || chIdx >= chapters.length - 1;
+    announce(label);
   }
 
   function setPlaying(p: boolean) {
@@ -113,10 +130,7 @@ function init(root: HTMLElement) {
         pres[i]?.removeAttribute('aria-hidden');
       }
     });
-    if (idx < N) {
-      showItem(idx, reduced ? Infinity : 0);
-      announce(idx);
-    }
+    if (idx < N) showItem(idx, reduced ? Infinity : 0);
     render();
     stage.scrollTop = stage.scrollHeight;
   }
@@ -143,7 +157,6 @@ function init(root: HTMLElement) {
         return;
       }
       showItem(idx, reduced ? Infinity : 0);
-      announce(idx);
       render();
     }
     stage.scrollTop = stage.scrollHeight;
@@ -151,11 +164,12 @@ function init(root: HTMLElement) {
   }
 
   function play() {
-    if (idx >= N) idx = 0;
     if (mode === 'browse') {
-      idx = firstInView();
+      idx = resolveReplayStartIndex(browseTarget, firstInView());
+      browseTarget = null;
       setMode('player');
     }
+    if (idx >= N) idx = 0;
     seek(idx);
     setPlaying(true);
     loop();
@@ -170,12 +184,10 @@ function init(root: HTMLElement) {
   /** Leave player mode: show the whole transcript with the current item in view. */
   function toBrowse(keepPosition = true) {
     if (mode !== 'player') return;
+    browseTarget = null;
     const hadFocus = stage.contains(document.activeElement);
     pause();
     const current = items[Math.min(idx, N - 1)];
-    // Keep the current message where the reader sees it: everything before it is about to
-    // expand above, so measure first and compensate instantly (html has smooth scrolling,
-    // which would otherwise animate through the whole transcript).
     const before = keepPosition ? current.getBoundingClientRect().top : 0;
     setMode('browse');
     items.forEach((el, i) => {
@@ -187,9 +199,18 @@ function init(root: HTMLElement) {
         else pre.textContent = full[i];
       }
     });
-    live.textContent = L.lPaused ?? '';
+    announce(now.textContent ?? '', L.lPaused ?? '');
     if (keepPosition) window.scrollBy({ top: current.getBoundingClientRect().top - before, behavior: 'instant' });
-    if (hadFocus) playBtn.focus({ preventScroll: true });
+    if (hadFocus) browseBtn.focus({ preventScroll: true });
+  }
+
+  function toPlayerPaused() {
+    if (mode === 'player') return;
+    idx = resolveReplayStartIndex(browseTarget, firstInView());
+    browseTarget = null;
+    setMode('player');
+    seek(idx);
+    pause();
   }
 
   function goToChapterHash(hash: string): boolean {
@@ -197,19 +218,36 @@ function init(root: HTMLElement) {
     const target = document.getElementById(hash.slice(1));
     if (!target || !stage.contains(target)) return false;
     if (mode === 'player') toBrowse(false);
+    const chNum = hash.slice(4);
+    const ch = chapters.find((c) => c.n === chNum);
+    if (ch) {
+      idx = ch.i;
+      browseTarget = ch.i;
+      render();
+      setPlaying(false);
+    }
     target.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
     return true;
   }
 
   function firstInView(): number {
-    const top = bar.getBoundingClientRect().bottom;
+    const top = Math.max(0, bar.getBoundingClientRect().bottom);
     const i = items.findIndex((el) => el.getBoundingClientRect().bottom > top + 4);
     return i < 0 ? 0 : i;
   }
 
   function jump(i: number) {
+    userInteracted = true;
     const wasPlaying = playing;
-    if (mode === 'browse') setMode('player');
+    if (mode === 'browse') {
+      idx = Math.max(0, Math.min(i, N - 1));
+      browseTarget = idx;
+      render();
+      setPlaying(false);
+      items[idx]?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+      return;
+    }
+    browseTarget = null;
     seek(i);
     if (wasPlaying) {
       setPlaying(true);
@@ -222,65 +260,99 @@ function init(root: HTMLElement) {
   // Controls (hidden until JS runs; without JS the transcript is simply static).
   bar.hidden = false;
   trSwitch.hidden = false;
-  playBtn.addEventListener('click', () => (playing ? pause() : play()));
+
+  playBtn.addEventListener('click', () => {
+    userInteracted = true;
+    if (playing) pause();
+    else play();
+  });
+
+  browseBtn.addEventListener('click', () => {
+    userInteracted = true;
+    if (mode === 'player') toBrowse(true);
+    else toPlayerPaused();
+  });
+
   speedBtns.forEach((b) =>
     b.addEventListener('click', () => {
+      userInteracted = true;
       speed = Number(b.dataset.speed) || 1;
       speedBtns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
     }),
   );
+
+  prevChBtn.addEventListener('click', () => jump(stepChapter(chapters, idx, -1)));
+  nextChBtn.addEventListener('click', () => jump(stepChapter(chapters, idx, 1)));
+  chapterSelect.addEventListener('change', () => {
+    const ch = chapters.find((c) => c.n === chapterSelect.value);
+    if (ch) jump(ch.i);
+  });
+
   trAll.addEventListener('change', () => {
     root.querySelectorAll<HTMLDetailsElement>('details.trd').forEach((d) => (d.open = trAll.checked));
   });
+
   document.querySelectorAll<HTMLAnchorElement>('.bs-toc a[href^="#ch-"]').forEach((a) => {
     a.addEventListener('click', (ev) => {
+      userInteracted = true;
       const href = a.getAttribute('href') ?? '';
-      if (mode === 'player' && goToChapterHash(href)) {
+      if (tocDetails) tocDetails.open = false;
+      if (goToChapterHash(href)) {
         ev.preventDefault();
         history.replaceState(null, '', href);
       }
     });
   });
+
   window.addEventListener('hashchange', () => {
+    userInteracted = true;
     goToChapterHash(location.hash);
   });
 
-  // Progress bar: chapter markers are buttons; the track itself is a slider (click or arrow keys).
+  // Decorative chapter tick marks along the progress track (interactive navigation lives in Prev/Select/Next).
   chapters.forEach((c) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'rp-mark';
-    b.style.left = `${(c.i / N) * 100}%`;
-    b.textContent = c.n;
-    b.setAttribute('aria-label', chapterText(c.n, c.title));
-    b.title = c.title;
-    b.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      jump(c.i);
-    });
-    marks.append(b);
+    const tickEl = document.createElement('span');
+    tickEl.className = 'rp-tick';
+    tickEl.style.left = `${(c.i / N) * 100}%`;
+    ticks.append(tickEl);
   });
-  // Markers sit at c.i / N, so chapters can start only a few items apart. A marker stays a button only
-  // when both neighbours are at least 24px away (WCAG 2.5.8); otherwise it becomes a decorative tick.
-  // The chapter list and the slider still reach every chapter.
-  const markEls = [...marks.querySelectorAll<HTMLButtonElement>('.rp-mark')];
-  const fitMarks = () => {
-    const w = track.clientWidth;
-    const x = chapters.map((c) => (c.i / N) * w);
-    markEls.forEach((m, k) => {
-      const apart = (k === 0 || x[k] - x[k - 1] >= 24) && (k === x.length - 1 || x[k + 1] - x[k] >= 24);
-      m.tabIndex = apart ? 0 : -1;
-      m.classList.toggle('rp-tick', !apart);
-      if (apart) m.removeAttribute('aria-hidden');
-      else m.setAttribute('aria-hidden', 'true');
-    });
-  };
-  fitMarks();
-  new ResizeObserver(fitMarks).observe(track);
-  track.addEventListener('click', (ev) => {
+
+  // Hardened pointer scrub on progress track: single active pointer, clean cancel/blur recovery.
+  const scrubAt = (clientX: number) => {
     const r = track.getBoundingClientRect();
-    jump(Math.round(((ev.clientX - r.left) / r.width) * N));
+    jump(sliderIndexFromClientX(clientX, r.left, r.width, N));
+  };
+  const endDrag = () => {
+    if (activePointerId === null) return;
+    if (track.hasPointerCapture?.(activePointerId)) {
+      try {
+        track.releasePointerCapture(activePointerId);
+      } catch {}
+    }
+    activePointerId = null;
+    track.classList.remove('dragging');
+  };
+  track.addEventListener('pointerdown', (ev) => {
+    if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+    if (activePointerId !== null) return;
+    activePointerId = ev.pointerId;
+    track.classList.add('dragging');
+    try {
+      track.setPointerCapture?.(ev.pointerId);
+    } catch {}
+    scrubAt(ev.clientX);
   });
+  track.addEventListener('pointermove', (ev) => {
+    if (activePointerId === null || ev.pointerId !== activePointerId) return;
+    scrubAt(ev.clientX);
+  });
+  track.addEventListener('pointerup', (ev) => {
+    if (ev.pointerId === activePointerId) endDrag();
+  });
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('lostpointercapture', endDrag);
+  window.addEventListener('blur', endDrag);
+
   track.addEventListener('keydown', (ev) => {
     const k = ev.key;
     if (k === 'ArrowRight' || k === 'ArrowUp') jump(Math.min(N - 1, idx + 1));
@@ -291,23 +363,44 @@ function init(root: HTMLElement) {
     ev.preventDefault();
   });
 
-  // Any pointer/wheel/key interaction inside the stage pauses and opens the full transcript at this point.
-  for (const type of ['click', 'wheel', 'touchstart'] as const) {
-    stage.addEventListener(type, () => toBrowse(), { passive: true });
-  }
+  // Deliberate click or Enter/Space on the stage switches to browse mode (never accidental scroll/touch).
+  stage.addEventListener('click', (ev) => {
+    if (mode !== 'player') return;
+    if ((ev.target as Element).closest('a,button,summary,details,input,select')) return;
+    if (window.getSelection?.()?.toString()) return;
+    userInteracted = true;
+    toBrowse(true);
+  });
   stage.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Tab' || ev.key === 'Shift' || ev.key === 'Control' || ev.key === 'Alt' || ev.key === 'Meta') return;
-    toBrowse();
+    if (mode !== 'player' || ev.target !== stage) return;
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    ev.preventDefault();
+    userInteracted = true;
+    toBrowse(true);
   });
 
   render();
   setPlaying(false);
   const hasChapterHash = /^#ch-\d+$/.test(location.hash);
   if (reduced || hasChapterHash) {
-    setMode('browse'); // static and paused; Play starts the player on request
+    setMode('browse');
     if (hasChapterHash) goToChapterHash(location.hash);
   } else {
     setMode('player');
-    play();
+    seek(0);
+    // Defer autoplay until the replay player actually enters the viewport.
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          if (!userInteracted && mode === 'player' && !playing) play();
+        },
+        { threshold: 0.12 },
+      );
+      io.observe(root);
+    } else {
+      play();
+    }
   }
 }

@@ -13,6 +13,7 @@ import { t, type Lang } from '../../i18n/ui';
 import { fill, getContent } from '../../lib/i18n-content';
 import { hardwareProjects, showHardwareFilter } from '../../lib/hardware';
 import { featuredProjects, listedProjects } from '../../lib/projects';
+import { clip, getReplay } from '../../lib/replay-data';
 import { getProjects } from './data';
 
 interface Props {
@@ -20,22 +21,26 @@ interface Props {
 }
 const { lang } = Astro.props;
 const tr = t(lang);
-const c = getContent(lang).home;
+const content = getContent(lang);
+const c = content.home;
+const bs = content.buildSession;
 
 const all = await getProjects(lang);
 const featured = featuredProjects(all);
 const listed = listedProjects(all);
 const showHw = showHardwareFilter(all);
 const hw = hardwareProjects(all);
-const workNames = featured.map((p) => p.data.title).join(', ');
+const replay = getReplay();
+const highlight = replay?.chapters
+  .flatMap((ch) =>
+    ch.blocks
+      .filter((b): b is Extract<typeof b, { kind: 'message' }> => b.kind === 'message' && b.highlight)
+      .map((m) => ({
+        label: `${fill(bs.player.chapter, { n: ch.n, title: ch.title[lang] })} · ${bs.who[m.role]}`,
+        text: clip(m.translation?.to === lang ? m.translation.text : m.text, 160),
+      })),
+  )[0];
 const work = (slug: string) => alternate(`/projects/${slug}/`, lang);
-const rows = [
-  { n: 1, href: '#projects', ...c.parts.work, desc: fill(c.parts.work.desc, { names: workNames }) },
-  { n: 2, href: '#build', ...c.parts.build },
-  { n: 3, href: '#ai', ...c.parts.ai },
-  { n: 4, href: '#writing', ...c.parts.writing },
-  { n: 5, href: '#about', ...c.parts.about },
-];
 const buildHref = alternate('/build-session/', lang);
 const aiHref = alternate('/how-i-build/', lang);
 const writingHref = alternate('/writing/', lang);
@@ -46,9 +51,12 @@ const writingHref = alternate('/writing/', lang);
     <Rail lang={lang} />
     <main id="main">
       <section class="hero" id="top" aria-labelledby="h-name">
-        <h1 id="h-name">Teo Furlan</h1>
         <div class="herotop">
-          <p class="heroline">{c.heroLine}</p>
+          <div class="hero-copy">
+            <h1 id="h-name">Teo Furlan</h1>
+            <p class="heroline">{c.heroLine}</p>
+            <p class="where">{c.where}</p>
+          </div>
           <div class="flip" data-flip>
             <figure class="print herophoto face front">
               <Image src={portrait} alt={tr('hero.photoAlt')} width={340} densities={[1, 2]} loading="eager" />
@@ -65,20 +73,10 @@ const writingHref = alternate('/writing/', lang);
               <button type="button" class="flip-btn" data-flip-to="front">{c.pieceFlipBack}</button>
             </div>
           </div>
+          <div class="legs">
+            {c.legs.map((leg) => <div><b>{leg.title}</b><span class="sub">{leg.sub}</span></div>)}
+          </div>
         </div>
-        <p class="where">{c.where}</p>
-        <div class="legs">
-          {c.legs.map((leg) => <div><b>{leg.title}</b><span class="sub">{leg.sub}</span></div>)}
-        </div>
-        <table class="parts">
-          <caption class="mono">{c.partsCaption}</caption>
-          <thead><tr><th scope="col">{c.partsHead[0]}</th><th scope="col">{c.partsHead[1]}</th><th scope="col">{c.partsHead[2]}</th></tr></thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr><td class="n"><span class="bal" aria-hidden="true">{r.n}</span><span class="sr">{r.n}</span></td><th scope="row"><a href={r.href}>{r.label}</a></th><td class="d">{r.desc}</td></tr>
-            ))}
-          </tbody>
-        </table>
       </section>
 
       <section id="projects" aria-labelledby="h-projects">
@@ -120,7 +118,21 @@ const writingHref = alternate('/writing/', lang);
       <section class="sheet" id="build" aria-labelledby="h-built">
         <div class="sh"><span class="bal lg fill" aria-hidden="true">2</span><h2 id="h-built">{c.buildHeading}</h2></div>
         <p class="lead">{c.buildLead}</p>
-        <div class="links"><a class="btn" href={buildHref}>{c.buildButton}</a></div>
+        {replay && (
+          <dl class="bs-meta bs-meta-4" aria-label={bs.metaLabel}>
+            <div><dt>{bs.meta.sessions}</dt><dd class="num">{replay.totals.sessions}</dd></div>
+            <div><dt>{bs.meta.turns}</dt><dd class="num">{replay.totals.turns}</dd></div>
+            <div><dt>{bs.meta.toolCalls}</dt><dd class="num">{replay.totals.toolCalls}</dd></div>
+            <div><dt>{bs.meta.filesChanged}</dt><dd class="num">{replay.totals.filesChanged}</dd></div>
+          </dl>
+        )}
+        {highlight && (
+          <blockquote class="bs-excerpt">
+            <p class="mono">{highlight.label}</p>
+            <p>“{highlight.text}”</p>
+          </blockquote>
+        )}
+        <div class="links"><a class="btn solid" href={buildHref}>{c.buildButton}</a></div>
       </section>
 
       <section class="sheet" id="ai" aria-labelledby="h-ai">

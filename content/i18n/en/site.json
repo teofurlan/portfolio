@@ -6,24 +6,15 @@
     "where": "Entre Ríos, Argentina (UTC−3) · open to remote",
     "legs": [
       { "title": "Software with AI / agents", "sub": "Socra, Pricor, and the harness I work in." },
-      { "title": "Hardware", "sub": "I mainly build software, but I'm very interested in robotics and IoT; I believe they are the future." }
+      { "title": "Hardware", "sub": "MTDS surgical robot arm (C++ kinematics & simulation), built on an electromechanical foundation." }
     ],
-    "partsCaption": "Parts list · the page in five items",
-    "partsHead": ["Item", "Part", "Description"],
-    "parts": {
-      "work": { "label": "Projects", "desc": "{names}." },
-      "build": { "label": "How this site was built", "desc": "The whole conversation I had with the coding agent while building this site, replayed." },
-      "ai": { "label": "How I build with AI", "desc": "The harness I put around the agent: tasks, a learning vault and memory." },
-      "writing": { "label": "Writing", "desc": "Posts on DEV.to." },
-      "about": { "label": "About", "desc": "From a kid at a keyboard to a Systems Engineer in the making." }
-    },
     "workHeading": "Projects",
     "sheets": "Sheets 1.1 – 1.{n}",
     "moreHeading": "More projects",
     "hardwareNav": "Hardware projects",
     "hardwareLabel": "Hardware",
     "buildHeading": "How this site was built",
-    "buildLead": "The whole conversation I had with the coding agent while building this site, replayed. Original Spanish, with an English translation.",
+    "buildLead": "The real conversations I had with the coding agent while building this site, replayed in their original Spanish and English, with machine translations.",
     "buildButton": "Watch the build session",
     "aiHeading": "How I build with AI",
     "aiLead": "The harness I put around the agent: a workflow that tracks every task, a learning vault and memory.",
@@ -99,7 +90,7 @@
     ],
     "toolingHeading": "Tooling",
     "toolingHtml": "Built with the <a href=\"https://github.com/Gentleman-Programming/gentle-ai\">gentle-ai</a> harness and <a href=\"https://www.aihero.dev\">AI Hero</a> skills. The whole build conversation with the coding agent is on <a href=\"/build-session/\">How this site was built</a>.",
-    "llm": "Copy edited with an LLM. The raw build conversation is on that page, in Spanish.",
+    "llm": "Copy edited with an LLM. The raw build conversation is on that page in its original Spanish and English, with machine translations.",
     "decorationHeading": "Daily decoration",
     "decorationHtml": "Every day at 03:00 (Argentina time) a scheduled job asks a small model (Gemma, on Cloudflare Workers AI) to choose the parameters and a title for a new drawing. Code does the drawing and gives it a marker-like stroke, then checks the SVG against a strict allowlist before it is stored; if anything fails, yesterday's piece stays. The piece goes into the page you receive, so it works without JavaScript, and each one is kept with its prompt in the <a href=\"/decoration/\">archive</a>.",
     "feedsHeading": "Feeds",
@@ -109,7 +100,7 @@
     "title": "How this site was built",
     "description": "A replay of the real conversations between Teo Furlan and a coding agent while building this site, with the tool calls collapsed.",
     "text": "A replay of my build conversation with the agent. It arrives soon.",
-    "intro": "This is a replay of the real conversations I had with a coding agent while building this site. It plays like a video; click, scroll or press a key and it pauses and leaves you the full transcript to read at your own pace.",
+    "intro": "This is a replay of the real conversations I had with a coding agent while building this site. It starts when it enters view; pause or switch to the full transcript at any time to read at your own pace.",
     "languages": "The conversation is shown in the languages it was written in. Each message with a translation has a toggle: those translations are machine translations, labelled as such, and the originals are never edited. Tool calls and results are collapsed by default and counted as \"[n steps collapsed]\"; secrets, emails and local paths are redacted.",
     "metaLabel": "Session metadata",
     "meta": {
@@ -130,17 +121,22 @@
     "stepsCollapsed": "[{n} steps collapsed]",
     "stepsCollapsedOne": "[1 step collapsed]",
     "machineTranslation": "Machine translation",
-    "showTranslation": "Show translation",
+    "showTranslation": "Show all translations",
     "player": {
       "label": "Replay controls",
       "play": "Play",
       "pause": "Pause",
       "restart": "Replay",
+      "fullTranscript": "Full transcript",
+      "backToReplay": "Replay mode",
       "speed": "Speed",
+      "prevChapter": "Previous chapter",
+      "nextChapter": "Next chapter",
+      "jumpChapter": "Jump to chapter",
       "progress": "Replay progress",
       "chapter": "Chapter {n}: {title}",
-      "stage": "Replay. Press any key or click to pause and read the full transcript.",
-      "paused": "Paused. Browsing the full transcript."
+      "stage": "Replay stage. Click or press Enter to pause and read the full transcript.",
+      "paused": "Browsing the full transcript."
     }
   },
   "decoration": {
@@ -172,12 +168,14 @@
       "rcm": "RCM"
     },
     "pricor": {
-      "aria": "Flow diagram: price list as xlsx or csv, then model (Laya, then Gemma), then you confirm, then exact engine, then normalized catalog.",
-      "caption": "FIG. 1.3 · Models propose, the engine calculates, you sign. Schematic, not to scale.",
+      "aria": "Confidence cascade diagram: price list (xlsx or csv) passes through three tiers — Laya (~35 ms), escalating to Gemma (fallback), escalating to you (confirm) — then into the exact Decimal engine and out to the normalized catalog.",
+      "caption": "FIG. 1.3 · Confidence cascade: models propose, the engine calculates, you sign. Schematic, not to scale.",
       "list": "price list",
       "listSub": "xlsx / csv",
-      "model": "model",
-      "modelSub": "Laya → Gemma",
+      "laya": "Laya",
+      "layaSub": "~35 ms",
+      "gemma": "Gemma",
+      "gemmaSub": "fallback",
       "you": "you",
       "youSub": "confirm",
       "engine": "engine",

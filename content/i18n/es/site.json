@@ -6,24 +6,15 @@
     "where": "Entre Ríos, Argentina (UTC−3) · disponible para trabajo remoto",
     "legs": [
       { "title": "Software con IA / agentes", "sub": "Socra, Pricor y el arnés con el que trabajo." },
-      { "title": "Hardware", "sub": "Aunque me dedico principalmente al software, me interesan mucho la robótica y el IoT, y creo que son el futuro." }
+      { "title": "Hardware", "sub": "Brazo robótico quirúrgico MTDS (cinemática en C++ y simulación), sobre base electromecánica." }
     ],
-    "partsCaption": "Lista de piezas · la página en cinco puntos",
-    "partsHead": ["Ítem", "Pieza", "Descripción"],
-    "parts": {
-      "work": { "label": "Proyectos", "desc": "{names}." },
-      "build": { "label": "Cómo se construyó este sitio", "desc": "Toda la conversación que tuve con el agente de programación mientras construía este sitio, reproducida." },
-      "ai": { "label": "Cómo construyo con IA", "desc": "El arnés que uso alrededor del agente: tareas, una bóveda de aprendizaje y memoria." },
-      "writing": { "label": "Escritos", "desc": "Artículos en DEV.to." },
-      "about": { "label": "Sobre mí", "desc": "De mis primeras teclas a Ingeniería en Sistemas." }
-    },
     "workHeading": "Proyectos",
     "sheets": "Hojas 1.1 – 1.{n}",
     "moreHeading": "Más proyectos",
     "hardwareNav": "Proyectos de hardware",
     "hardwareLabel": "Hardware",
     "buildHeading": "Cómo se construyó este sitio",
-    "buildLead": "Toda la conversación que tuve con el agente de programación mientras construía este sitio, reproducida. Original en español, con traducción al inglés.",
+    "buildLead": "Las conversaciones reales que tuve con el agente de programación mientras construía este sitio, reproducidas en sus idiomas originales (español e inglés), con traducciones automáticas.",
     "buildButton": "Ver la sesión de construcción",
     "aiHeading": "Cómo construyo con IA",
     "aiLead": "El arnés que uso alrededor del agente: un flujo de trabajo que registra cada tarea, una bóveda de aprendizaje y memoria.",
@@ -99,7 +90,7 @@
     ],
     "toolingHeading": "Herramientas",
     "toolingHtml": "Hecho con el arnés <a href=\"https://github.com/Gentleman-Programming/gentle-ai\">gentle-ai</a> y las skills de <a href=\"https://www.aihero.dev\">AI Hero</a>. Toda la conversación de construcción con el agente de programación está en <a href=\"/es/como-se-construyo/\">Cómo se construyó este sitio</a>.",
-    "llm": "Texto editado y traducido con un LLM. La conversación completa de la construcción está en esa página, en español.",
+    "llm": "Texto editado y traducido con un LLM. La conversación completa de la construcción está en esa página en sus idiomas originales, con traducciones automáticas.",
     "decorationHeading": "Decoración diaria",
     "decorationHtml": "Todos los días a las 03:00 (hora de Argentina) una tarea programada le pide a un modelo chico (Gemma, en Cloudflare Workers AI) que elija los parámetros y el título de un dibujo nuevo. El código hace el dibujo y le da un trazo de fibrón, y antes de guardarlo revisa el SVG contra una lista estricta de elementos permitidos; si algo falla, queda la pieza de ayer. La pieza se inserta en la página que recibís, así que funciona sin JavaScript, y cada una queda guardada con su prompt en el <a href=\"/es/decoracion/\">archivo</a>.",
     "feedsHeading": "Feeds",
@@ -109,7 +100,7 @@
     "title": "Cómo se construyó este sitio",
     "description": "Una reproducción de las conversaciones reales entre Teo Furlan y un agente de código mientras se construía este sitio, con las llamadas a herramientas colapsadas.",
     "text": "Una reproducción de mi conversación de construcción con el agente. Llega pronto.",
-    "intro": "Esta es una reproducción de las conversaciones reales que tuve con un agente de código mientras construía este sitio. Se reproduce como un video; hacé clic, desplazate o tocá una tecla y se pausa, y te queda la transcripción completa para leer a tu ritmo.",
+    "intro": "Esta es una reproducción de las conversaciones reales que tuve con un agente de código mientras construía este sitio. Arranca cuando entra en pantalla; pausá o pasá a la transcripción completa en cualquier momento para leer a tu ritmo.",
     "languages": "La conversación se muestra en los idiomas en que se escribió. Cada mensaje con traducción tiene un interruptor: esas traducciones son traducciones automáticas, rotuladas como tales, y los originales nunca se editan. Las llamadas a herramientas y sus resultados están colapsados por defecto y se cuentan como \"[n pasos colapsados]\"; los secretos, los emails y las rutas locales están redactados.",
     "metaLabel": "Metadatos de las sesiones",
     "meta": {
@@ -130,17 +121,22 @@
     "stepsCollapsed": "[{n} pasos colapsados]",
     "stepsCollapsedOne": "[1 paso colapsado]",
     "machineTranslation": "Traducción automática",
-    "showTranslation": "Mostrar traducción",
+    "showTranslation": "Mostrar traducciones",
     "player": {
       "label": "Controles de la reproducción",
       "play": "Reproducir",
       "pause": "Pausar",
       "restart": "Volver a reproducir",
+      "fullTranscript": "Ver completa",
+      "backToReplay": "Modo replay",
       "speed": "Velocidad",
+      "prevChapter": "Capítulo anterior",
+      "nextChapter": "Capítulo siguiente",
+      "jumpChapter": "Ir al capítulo",
       "progress": "Progreso de la reproducción",
       "chapter": "Capítulo {n}: {title}",
-      "stage": "Reproducción. Tocá cualquier tecla o hacé clic para pausar y leer la transcripción completa.",
-      "paused": "En pausa. Estás viendo la transcripción completa."
+      "stage": "Reproducción. Hacé clic o presioná Enter para pausar y leer la transcripción completa.",
+      "paused": "Viendo la transcripción completa."
     }
   },
   "decoration": {
@@ -172,12 +168,14 @@
       "rcm": "RCM"
     },
     "pricor": {
-      "aria": "Diagrama de flujo: lista de precios en xlsx o csv, luego modelo (Laya y después Gemma), luego vos confirmás, luego motor exacto y luego catálogo normalizado.",
-      "caption": "FIG. 1.3 · Los modelos proponen, el motor calcula, vos firmás. Esquema, sin escala.",
+      "aria": "Diagrama de cascada por confianza: la lista de precios (xlsx o csv) pasa por tres niveles — Laya (~35 ms), escalando a Gemma (respaldo) y luego a vos (confirmás) — antes del motor de cálculo exacto y el catálogo normalizado.",
+      "caption": "FIG. 1.3 · Cascada por confianza: los modelos proponen, el motor calcula, vos firmás. Esquema, sin escala.",
       "list": "lista",
       "listSub": "xlsx / csv",
-      "model": "modelo",
-      "modelSub": "Laya → Gemma",
+      "laya": "Laya",
+      "layaSub": "~35 ms",
+      "gemma": "Gemma",
+      "gemmaSub": "respaldo",
       "you": "vos",
       "youSub": "confirmás",
       "engine": "motor",
