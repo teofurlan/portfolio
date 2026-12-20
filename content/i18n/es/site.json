@@ -14,8 +14,8 @@
       "work": { "label": "Proyectos", "desc": "{names}." },
       "build": { "label": "Cómo se construyó este sitio", "desc": "Toda la conversación que tuve con el agente de programación mientras construía este sitio, reproducida." },
       "ai": { "label": "Cómo construyo con IA", "desc": "El arnés que uso alrededor del agente: tareas, una bóveda de aprendizaje y memoria." },
-      "writing": { "label": "Escritos", "desc": "{count} artículos en DEV." },
-      "about": { "label": "Sobre mí / origen 2004", "desc": "De 2004 a un brazo robótico en 2026." }
+      "writing": { "label": "Escritos", "desc": "Artículos en DEV.to." },
+      "about": { "label": "Sobre mí", "desc": "De mis primeras teclas a Ingeniería en Sistemas." }
     },
     "workHeading": "Proyectos",
     "sheets": "Hojas 1.1 – 1.{n}",
@@ -33,12 +33,16 @@
     "writingAll": "Todos los escritos",
     "writingRss": "RSS",
     "aboutHeading": "Sobre mí",
-    "photoFlip": "dar vuelta ↻",
-    "photoFlipBack": "volver ↺"
+    "pieceAria": "Decoración: una cadena cinemática simple de tres eslabones.",
+    "pieceHeading": "La pieza de hoy",
+    "pieceText": "Un dibujo chico para el día; todas las mañanas se hace uno nuevo · ",
+    "pieceArchive": "archivo",
+    "pieceFlip": "dar vuelta ↻",
+    "pieceFlipBack": "volver ↺"
   },
   "about": {
     "title": "Sobre mí",
-    "description": "Sobre Teo Furlan: de una computadora en 2004 a agentes y un brazo robótico en 2026.",
+    "description": "Sobre Teo Furlan: de 2003 a agentes y un brazo robótico en 2026.",
     "sectionLabel": "Sobre mí y línea de tiempo",
     "paragraphs": [
       "Me dedico al desarrollo de software en la Universidad Adventista del Plata, donde empecé Ingeniería en Sistemas de Información en 2022. Construyo software con agentes de IA: Socra, una capa de voz local para cualquier agente o arnés de programación, y un arnés que registra cada tarea que le doy al agente. Vivo en Entre Ríos, Argentina, y estoy disponible para trabajo remoto.",
@@ -95,7 +99,9 @@
     ],
     "toolingHeading": "Herramientas",
     "toolingHtml": "Hecho con el arnés <a href=\"https://github.com/Gentleman-Programming/gentle-ai\">gentle-ai</a> y las skills de <a href=\"https://www.aihero.dev\">AI Hero</a>. Toda la conversación de construcción con el agente de programación está en <a href=\"/es/como-se-construyo/\">Cómo se construyó este sitio</a>.",
-    "llm": "Texto editado y traducido con un LLM, pendiente de revisión. La conversación completa de la construcción está en esa página, en español.",
+    "llm": "Texto editado y traducido con un LLM. La conversación completa de la construcción está en esa página, en español.",
+    "decorationHeading": "Decoración diaria",
+    "decorationHtml": "Todos los días a las 03:00 (hora de Argentina) una tarea programada le pide a un modelo chico (Gemma, en Cloudflare Workers AI) que elija los parámetros y el título de un dibujo nuevo. El código hace el dibujo y le da un trazo de fibrón, y antes de guardarlo revisa el SVG contra una lista estricta de elementos permitidos; si algo falla, queda la pieza de ayer. La pieza se inserta en la página que recibís, así que funciona sin JavaScript, y cada una queda guardada con su prompt en el <a href=\"/es/decoracion/\">archivo</a>.",
     "feedsHeading": "Feeds",
     "feedsHtml": "<a href=\"/rss.xml\">Feed RSS de la sección de escritos</a> (en inglés)."
   },
@@ -136,6 +142,13 @@
       "stage": "Reproducción. Tocá cualquier tecla o hacé clic para pausar y leer la transcripción completa.",
       "paused": "En pausa. Estás viendo la transcripción completa."
     }
+  },
+  "decoration": {
+    "title": "Archivo de decoración",
+    "description": "Dibujos SVG diarios elegidos por un modelo chico y dibujados por código, archivados con sus prompts.",
+    "text": "Todos los días a las 03:00 (hora de Argentina) un modelo chico elige los parámetros y el título de una lámina nueva, y el código la dibuja. Cada lámina queda acá con cómo se hizo. Nadie las revisa antes de publicarse.",
+    "empty": "Todavía no hay láminas. La primera aparece después de la próxima ejecución diaria.",
+    "promptLabel": "Prompt enviado al modelo"
   },
   "resume": {
     "description": "CV de Teo Furlan: experiencia, proyectos, educación y habilidades."
