@@ -14,8 +14,8 @@
       "work": { "label": "Proyectos", "desc": "{names}." },
       "build": { "label": "Cómo se construyó este sitio", "desc": "Toda la conversación que tuve con el agente de programación mientras construía este sitio, reproducida." },
       "ai": { "label": "Cómo construyo con IA", "desc": "El arnés que uso alrededor del agente: tareas, una bóveda de aprendizaje y memoria." },
-      "writing": { "label": "Escritos", "desc": "{count} artículos en DEV." },
-      "about": { "label": "Sobre mí / origen 2004", "desc": "De 2004 a un brazo robótico en 2026." }
+      "writing": { "label": "Escritos", "desc": "Artículos en DEV.to." },
+      "about": { "label": "Sobre mí", "desc": "De mis primeras teclas a Ingeniería en Sistemas." }
     },
     "workHeading": "Proyectos",
     "sheets": "Hojas 1.1 – 1.{n}",
@@ -95,7 +95,7 @@
     ],
     "toolingHeading": "Herramientas",
     "toolingHtml": "Hecho con el arnés <a href=\"https://github.com/Gentleman-Programming/gentle-ai\">gentle-ai</a> y las skills de <a href=\"https://www.aihero.dev\">AI Hero</a>. Toda la conversación de construcción con el agente de programación está en <a href=\"/es/como-se-construyo/\">Cómo se construyó este sitio</a>.",
-    "llm": "Texto editado y traducido con un LLM, pendiente de revisión. La conversación completa de la construcción está en esa página, en español.",
+    "llm": "Texto editado y traducido con un LLM. La conversación completa de la construcción está en esa página, en español.",
     "feedsHeading": "Feeds",
     "feedsHtml": "<a href=\"/rss.xml\">Feed RSS de la sección de escritos</a> (en inglés)."
   },

@@ -1,6 +1,5 @@
 ---
 /** Home page, both languages. EN and ES routes are thin wrappers around this. */
-import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import portrait from '../../../media/photos/2026_portrait_01.jpg';
 import photo2004 from '../../../media/photos/2004_first-computer_01.jpg';
@@ -31,14 +30,13 @@ const featured = featuredProjects(all);
 const listed = listedProjects(all);
 const showHw = showHardwareFilter(all);
 const hw = hardwareProjects(all);
-const posts = await getCollection('writing');
 const workNames = featured.map((p) => p.data.title).join(', ');
 const work = (slug: string) => alternate(`/projects/${slug}/`, lang);
 const rows = [
   { n: 1, href: '#projects', ...c.parts.work, desc: fill(c.parts.work.desc, { names: workNames }) },
   { n: 2, href: '#build', ...c.parts.build },
   { n: 3, href: '#ai', ...c.parts.ai },
-  { n: 4, href: '#writing', ...c.parts.writing, desc: fill(c.parts.writing.desc, { count: posts.length }) },
+  { n: 4, href: '#writing', ...c.parts.writing },
   { n: 5, href: '#about', ...c.parts.about },
 ];
 const buildHref = alternate('/build-session/', lang);
@@ -140,7 +138,7 @@ const writingHref = alternate('/writing/', lang);
 
       <section class="sheet" id="about" aria-labelledby="h-about">
         <div class="sh"><span class="bal lg fill" aria-hidden="true">5</span><h2 id="h-about">{c.aboutHeading}</h2></div>
-        <AboutBlock lang={lang} textOnly />
+        <AboutBlock lang={lang} />
       </section>
 
     </main>

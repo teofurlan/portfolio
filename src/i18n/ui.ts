@@ -116,7 +116,7 @@ const es: Record<UiKey, string> = {
   'contact.copied': 'Copiado',
 
   'footer.builtWith': 'Hecho con el arnés {gentle} y las skills de {aihero}',
-  'footer.llm': 'Traducido con un LLM y pendiente de revisión. Podés leer la {here}, en español.',
+  'footer.llm': 'Traducido con un LLM. Podés leer la {here}, en español.',
   'footer.llmLink': 'conversación completa de la construcción',
   'footer.colophon': 'Colofón',
   'footer.rss': 'RSS',

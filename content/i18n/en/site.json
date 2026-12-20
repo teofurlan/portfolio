@@ -14,8 +14,8 @@
       "work": { "label": "Projects", "desc": "{names}." },
       "build": { "label": "How this site was built", "desc": "The whole conversation I had with the coding agent while building this site, replayed." },
       "ai": { "label": "How I build with AI", "desc": "The harness I put around the agent: tasks, a learning vault and memory." },
-      "writing": { "label": "Writing", "desc": "{count} posts on DEV." },
-      "about": { "label": "About / origin 2004", "desc": "From 2004 to a robot arm in 2026." }
+      "writing": { "label": "Writing", "desc": "Posts on DEV.to." },
+      "about": { "label": "About", "desc": "From a kid at a keyboard to a Systems Engineer in the making." }
     },
     "workHeading": "Projects",
     "sheets": "Sheets 1.1 – 1.{n}",
