@@ -13,11 +13,11 @@ Route: inline across all 5 sequenced steps (shared `src/styles/global.css` and `
 
 ## Tasks
 
-- [ ] T1 (`S1`, inline) Hero above-the-fold layout, remove `table.parts`, strengthen Hardware leg copy — commit pending
-- [ ] T2 (`S2`, inline) Mobile header compaction, tablet/phone rail adaptation, touch targets & nav fades — commit pending
-- [ ] T3 (`S3`, inline) Harden `/build-session/` layout, player controls, `IntersectionObserver`, contrast & a11y + unit tests — commit pending
-- [ ] T4 (`S4`, inline) Redraw `Fig-pricor.astro` cascade schematic and amplify Home `#build` section with live replay metrics — commit pending
-- [ ] T5 (`S5`, inline) Final polish pass, dead CSS cleanup, live visual/detector/build verification — commit pending
+- [x] T1 (`S1`, inline) Hero above-the-fold layout, remove `table.parts`, strengthen Hardware leg copy — commit `60a224e`
+- [x] T2 (`S2`, inline) Mobile header compaction, tablet/phone rail adaptation, touch targets & nav fades — commit `60a224e`
+- [x] T3 (`S3`, inline) Harden `/build-session/` layout, player controls, `IntersectionObserver`, contrast & a11y + unit tests — commit `20e3896`
+- [x] T4 (`S4`, inline) Redraw `Fig-pricor.astro` cascade schematic and amplify Home `#build` section with live replay metrics — Slice 3
+- [x] T5 (`S5`, inline) Final polish pass, dead CSS cleanup, live visual/detector/build verification — Slice 3
 
 ## Log
 
@@ -28,3 +28,4 @@ Route: inline across all 5 sequenced steps (shared `src/styles/global.css` and `
   - Scope: "Solo los 3 P1 de mayor impacto (Hero/mobile, /build-session/ y media real)"
 - **L3 (authorization):** "Ejecuta los pasos todos juntos en ese orden"
 - **L4 (evidence):** `media/` contains only `photos/2004_first-computer_01.jpg` and `photos/2026_portrait_01.jpg` (zero files under `media/projects/`). Per `BRIEF.md` and `odd/evidence/mtds.md`, unvetted files from private sibling repos must not be copied without owner approval; S4 completes SVG differentiation + Home `#build` amplification + `<Gallery>` readiness and reports the exact asset slots for Teo to provide.
+- **L5 (verification):** Post-change checks: `vitest run` 15 files / 221 passed, `astro check` 0 errors across 88 files, `pnpm build` 23 pages clean (`redact: 5 public transcript(s) clean`). Visual + interactive Chromium CDP checks verified 0 console errors, 0 failed requests, 0 overflow, desktop `#projects` visible at y=523 (<900), mobile header 104px (down from 249px), mobile `Hardware` above fold on EN (741px) & ES (768px), identical front/back flip card width (196px) with 44px bar, all header/contact/replay mobile controls ≥44×44px, `wheel` no longer triggers browse explosion, `Full transcript` toggle + chapter `<select>`/Prev/Next + slider `pointercancel` recovery verified, light `.msg.hl` contrast raised to 5.04:1 (`#a62f08` on `#f3d7c0`), `.rp-track::before` raised to 3.95:1 light / 4.52:1 dark. `impeccable detect --json` reported 0 primary findings on `/`, `/es/`, and `/build-session/` (desktop + mobile).

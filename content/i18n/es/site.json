@@ -155,12 +155,14 @@
       "rcm": "RCM"
     },
     "pricor": {
-      "aria": "Diagrama de flujo: lista de precios en xlsx o csv, luego modelo (Laya y después Gemma), luego vos confirmás, luego motor exacto y luego catálogo normalizado.",
-      "caption": "FIG. 1.3 · Los modelos proponen, el motor calcula, vos firmás. Esquema, sin escala.",
+      "aria": "Diagrama de cascada por confianza: la lista de precios (xlsx o csv) pasa por tres niveles — Laya (~35 ms), escalando a Gemma (respaldo) y luego a vos (confirmás) — antes del motor de cálculo exacto y el catálogo normalizado.",
+      "caption": "FIG. 1.3 · Cascada por confianza: los modelos proponen, el motor calcula, vos firmás. Esquema, sin escala.",
       "list": "lista",
       "listSub": "xlsx / csv",
-      "model": "modelo",
-      "modelSub": "Laya → Gemma",
+      "laya": "Laya",
+      "layaSub": "~35 ms",
+      "gemma": "Gemma",
+      "gemmaSub": "respaldo",
       "you": "vos",
       "youSub": "confirmás",
       "engine": "motor",

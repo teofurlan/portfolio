@@ -60,7 +60,7 @@ a:hover{text-decoration-thickness:2px}
 .skip{position:absolute;left:12px;top:-64px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:40;text-decoration:none;font-weight:700}
 .skip:focus{top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .num{font-variant-numeric:tabular-nums}
 section[id],article[id]{scroll-margin-top:16px}
@@ -167,7 +167,7 @@ header.top .in{display:flex;align-items:center;flex-wrap:wrap;gap:8px 28px;min-h
 .sh h2,.sh h3{font-size:28px;font-weight:700}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start}
 .sheet p{margin:0 0 14px;max-width:62ch}
-.lead{font-size:20px;line-height:1.45}
+.lead{font-size:20px;line-height:1.45;text-wrap:pretty}
 dl.meta{margin:18px 0;display:grid;grid-template-columns:76px 1fr;gap:6px 14px;border-top:1px solid var(--hair);padding-top:14px}
 dl.meta dt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:3px}
 dl.meta dd{margin:0}
@@ -188,7 +188,7 @@ dl.meta dd{margin:0}
 .more li span{color:var(--ink2);font-size:15px;max-width:62ch}
 figure.fig{margin:0}
 figure.fig svg{display:block;width:100%;max-width:340px;height:auto;overflow:visible}
-figure.fig figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.04em;line-height:1.45;color:var(--ink2);border-top:1px solid var(--hair);margin-top:10px;padding-top:7px;max-width:340px}
+figure.fig figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.04em;line-height:1.45;color:var(--ink2);border-top:1px solid var(--hair);margin-top:10px;padding-top:7px;max-width:340px;text-wrap:pretty}
 svg .d{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
 svg .d.b{stroke:var(--accent)}
 svg .st{fill:none;stroke:var(--hair);stroke-width:1.2;stroke-dasharray:3 3}
@@ -224,7 +224,7 @@ figure.fig.wide figcaption{margin-top:20px}
 .print.herophoto img{width:240px}
 @media (min-width:1180px){.print.herophoto img{width:310px}}
 /* hero photo card: the 2004 photo sits on its back (flip.ts adds .ready, then .anim one frame later so the first paint never animates; without JS only the front photo shows) */
-.flip{flex:0 0 auto;margin-top:0}
+.flip{flex:0 0 auto;margin-top:0;justify-self:start;width:max-content;max-width:100%}
 .flip.ready{position:relative;perspective:900px;cursor:pointer}
 .flip.ready .face{margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 /* the back is laid over the front and never sets the card size: the front photo does */
@@ -313,7 +313,7 @@ footer.foot .in{padding-top:28px;padding-bottom:40px}
   .hero h1{font-size:38px}
   .heroline{font-size:21px}
   .herotop{grid-template-columns:1fr;gap:14px}
-  .herophoto img{width:176px}
+  .print.herophoto img{width:196px}
   .legs{grid-template-columns:1fr}
   .legs>div,.legs>div+div{padding:10px 0;border-left:0}
   .legs>div+div{border-top:1px solid var(--line)}
@@ -393,8 +393,8 @@ a:hover{text-decoration-thickness:2px}
 .mainnav{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 22px;font-size:14px}
 .mainnav a{display:inline-block;padding:4px 0;color:var(--ink2);text-decoration:none}
 .mainnav a:hover,.mainnav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
-.page{max-width:1040px;margin:0 auto;padding:36px 40px 72px}
-.page>h1{font-size:54px;margin:0 0 24px}
+.page{max-width:1040px;margin:0 auto;padding:28px 40px 64px}
+.page>h1{font-size:50px;margin:0 0 18px}
 @media (max-width:640px){.page{padding:24px 16px 56px}.page>h1{font-size:40px}}
 .sheet-link{color:inherit;text-decoration:none}
 .sheet-link:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
@@ -425,11 +425,16 @@ a:hover{text-decoration-thickness:2px}
 body>main,body>.shell{width:100%}
 
 /* ===== P4: session replay ===== */
-.bs-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:20px 0 0;padding:0;background:var(--hair);border:1px solid var(--hair)}
+.sheet.intro{padding:22px 28px 24px;margin-bottom:18px}
+.bs-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:16px 0 0;padding:0;background:var(--hair);border:1px solid var(--hair)}
+.bs-meta-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .bs-meta>div{background:var(--bg);padding:12px 14px;min-width:0}
 .bs-meta dt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 .bs-meta dd{margin:2px 0 0;font-size:19px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
-details.bs-toc{margin:0 0 18px;border:1px solid var(--line);background:var(--sheet)}
+.bs-excerpt{margin:16px 0 0;padding:12px 16px;background:var(--bg);border:1px solid var(--hair);max-width:62ch}
+.bs-excerpt p{margin:0;max-width:none}
+.bs-excerpt .mono{color:var(--ink2);margin-bottom:4px;text-wrap:balance}
+details.bs-toc{margin:0 0 14px;border:1px solid var(--line);background:var(--sheet)}
 details.bs-toc summary{display:list-item;padding:11px 16px;color:var(--ink);font-weight:700;cursor:pointer}
 details.bs-toc[open] summary{border-bottom:1px solid var(--hair)}
 details.bs-toc nav{padding:12px 16px 14px}
@@ -517,8 +522,8 @@ details.bs-toc .bal{width:24px;height:24px;font-size:12px}
 @media (prefers-reduced-motion:no-preference){.typing .orig::after{animation:rp-blink 1s steps(2) infinite}}
 @keyframes rp-blink{50%{opacity:0}}
 @media (max-width:640px){
-  .bs-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bs-meta dd{font-size:17px}
+  .bs-meta,.bs-meta-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bs-meta dd{font-size:15px}
   details.bs-toc summary{min-height:44px;display:flex;align-items:center}
   details.bs-toc summary::before{content:"\25B8";margin-right:8px;font-size:12px}
   details.bs-toc[open] summary::before{content:"\25BE"}
@@ -534,5 +539,9 @@ details.bs-toc .bal{width:24px;height:24px;font-size:12px}
   .rp-stage.sheet{padding:18px 14px}
   .ch-h .mono{margin-left:0;flex-basis:100%}
   .msg{padding-left:10px}
+}
+@media print{
+  .js-fx svg .d{stroke-dashoffset:0!important}
+  #projects .sheet,#build,#ai,#writing,#about,footer.foot{content-visibility:visible!important}
 }
 

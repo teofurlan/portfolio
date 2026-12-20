@@ -155,12 +155,14 @@
       "rcm": "RCM"
     },
     "pricor": {
-      "aria": "Flow diagram: price list as xlsx or csv, then model (Laya, then Gemma), then you confirm, then exact engine, then normalized catalog.",
-      "caption": "FIG. 1.3 · Models propose, the engine calculates, you sign. Schematic, not to scale.",
+      "aria": "Confidence cascade diagram: price list (xlsx or csv) passes through three tiers — Laya (~35 ms), escalating to Gemma (fallback), escalating to you (confirm) — then into the exact Decimal engine and out to the normalized catalog.",
+      "caption": "FIG. 1.3 · Confidence cascade: models propose, the engine calculates, you sign. Schematic, not to scale.",
       "list": "price list",
       "listSub": "xlsx / csv",
-      "model": "model",
-      "modelSub": "Laya → Gemma",
+      "laya": "Laya",
+      "layaSub": "~35 ms",
+      "gemma": "Gemma",
+      "gemmaSub": "fallback",
       "you": "you",
       "youSub": "confirm",
       "engine": "engine",
