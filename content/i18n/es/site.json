@@ -42,7 +42,7 @@
   },
   "about": {
     "title": "Sobre mí",
-    "description": "Sobre Teo Furlan: de una computadora en 2004 a agentes y un brazo robótico en 2026.",
+    "description": "Sobre Teo Furlan: de 2003 a agentes y un brazo robótico en 2026.",
     "sectionLabel": "Sobre mí y línea de tiempo",
     "paragraphs": [
       "Me dedico al desarrollo de software en la Universidad Adventista del Plata, donde empecé Ingeniería en Sistemas de Información en 2022. Construyo software con agentes de IA: Socra, una capa de voz local para cualquier agente o arnés de programación, y un arnés que registra cada tarea que le doy al agente. Vivo en Entre Ríos, Argentina, y estoy disponible para trabajo remoto.",

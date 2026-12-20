@@ -42,7 +42,7 @@
   },
   "about": {
     "title": "About",
-    "description": "About Teo Furlan: from a computer in 2004 to agents and a robot arm in 2026.",
+    "description": "About Teo Furlan: from 2003 to agents and a robot arm in 2026.",
     "sectionLabel": "About and timeline",
     "paragraphs": [
       "I'm a software developer at Universidad Adventista del Plata, where I started Information Systems Engineering in 2022. I build software with AI agents: Socra, a local voice layer for any coding agent or harness, and a harness that tracks every task I give the agent. I'm based in Entre Ríos, Argentina, and open to remote work.",
