@@ -2,7 +2,7 @@
   "home": {
     "title": "Teo Furlan",
     "description": "Teo Furlan builds software with AI agents and robotics hardware. Entre Ríos, Argentina, open to remote.",
-    "heroLine": "From a kid at a keyboard to a Systems Engineer in the making.",
+    "heroLine": "Software developer and Systems Engineering student.",
     "where": "Entre Ríos, Argentina (UTC−3) · open to remote",
     "legs": [
       { "title": "Software with AI / agents", "sub": "Socra, Pricor, and the harness I work in." },
@@ -33,12 +33,8 @@
     "writingAll": "All writing",
     "writingRss": "RSS",
     "aboutHeading": "About",
-    "pieceAria": "Decoration: a simple three-link kinematic chain.",
-    "pieceHeading": "Today's piece",
-    "pieceText": "A small drawing for the day; a new one is made every morning · ",
-    "pieceArchive": "archive",
-    "pieceFlip": "flip ↻",
-    "pieceFlipBack": "flip back ↺"
+    "photoFlip": "flip ↻",
+    "photoFlipBack": "flip back ↺"
   },
   "about": {
     "title": "About",
@@ -100,8 +96,6 @@
     "toolingHeading": "Tooling",
     "toolingHtml": "Built with the <a href=\"https://github.com/Gentleman-Programming/gentle-ai\">gentle-ai</a> harness and <a href=\"https://www.aihero.dev\">AI Hero</a> skills. The whole build conversation with the coding agent is on <a href=\"/build-session/\">How this site was built</a>.",
     "llm": "Copy edited with an LLM. The raw build conversation is on that page, in Spanish.",
-    "decorationHeading": "Daily decoration",
-    "decorationHtml": "Every day at 03:00 (Argentina time) a scheduled job asks a small model (Gemma, on Cloudflare Workers AI) to choose the parameters and a title for a new drawing. Code does the drawing and gives it a marker-like stroke, then checks the SVG against a strict allowlist before it is stored; if anything fails, yesterday's piece stays. The piece goes into the page you receive, so it works without JavaScript, and each one is kept with its prompt in the <a href=\"/decoration/\">archive</a>.",
     "feedsHeading": "Feeds",
     "feedsHtml": "<a href=\"/rss.xml\">RSS feed for the writing section</a>."
   },
@@ -142,13 +136,6 @@
       "stage": "Replay. Press any key or click to pause and read the full transcript.",
       "paused": "Paused. Browsing the full transcript."
     }
-  },
-  "decoration": {
-    "title": "Decoration archive",
-    "description": "Daily SVG drawings chosen by a small model and drawn by code, archived with their prompts.",
-    "text": "Every day at 03:00 (Argentina) a small model picks the parameters and the title of a new plate, and code draws it. Each plate is kept here with how it was made. Nobody reviews them before they are published.",
-    "empty": "No plates yet. The first one appears after the next daily run.",
-    "promptLabel": "Prompt sent to the model"
   },
   "resume": {
     "description": "Teo Furlan's resume: work, projects, education and skills."

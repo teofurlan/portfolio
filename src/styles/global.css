@@ -225,26 +225,20 @@ figure.fig.wide figcaption{margin-top:20px}
 
 /* wide screens: the photo grows from 300px to 340px and rises 30px (its extra height) into the free space beside the name, so the hero keeps its height */
 @media (min-width:1140px){.print.herophoto img{width:340px}.herotop .flip{margin-top:-20px}}
-/* hero photo card: the decoration piece sits on its back (flip.ts adds .ready, then .anim one frame later so the first paint never animates; without JS only the photo shows) */
+/* hero photo card: the 2004 photo sits on its back (flip.ts adds .ready, then .anim one frame later so the first paint never animates; without JS only the front photo shows) */
 .flip{flex:0 0 auto;margin-top:10px}
 .flip.ready{position:relative;perspective:900px;cursor:pointer}
 .flip.ready .face{margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-/* the back is laid over the front and never sets the card size: the photo does */
-.flip.ready .back{position:absolute;inset:0;overflow:hidden}
+/* the back is laid over the front and never sets the card size: the front photo does */
+.flip.ready .back{position:absolute;inset:0;width:auto;max-width:none;overflow:hidden}
 .flip .face[inert]{pointer-events:none}
-.flip .back{margin:0;display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12px;line-height:1.4;color:#33363c}
-.flip .back svg{display:block;flex:1 1 0;min-height:0;width:100%;height:auto;border:1px solid #8a8470}
-.flip .back svg:not([data-live]) path,.flip .back svg:not([data-live]) circle{fill:none;stroke:#1a1a1a;stroke-width:1.6;stroke-linecap:round}
-.flip .back svg:not([data-live]) circle{fill:var(--matte)}
-/* the daily piece keeps its own ink and accent strokes; only the frame comes from the page */
-.flip .back svg[data-live]{background:var(--matte)}
-.flip .back p{margin:0}
-.flip .back .ph{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1a1a1a}
-.flip .back a{color:#0a3b78}
+/* the 4:3 photo is cropped to the height left under the caption */
+.flip .back{margin:0;display:flex;flex-direction:column}
+.flip .back[hidden]{display:none}
+.flip .back img{flex:1 1 0;min-height:0;width:100%;object-fit:cover}
 .flip-btn{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1;color:#1a1a1a;background:transparent;border:1px solid #1a1a1a;padding:5px 8px 4px;cursor:pointer;white-space:nowrap}
 .flip-btn:hover{background:#1a1a1a;color:var(--matte)}
 @media (prefers-reduced-motion:no-preference){.flip-btn{transition:background-color .15s ease,color .15s ease}}
-.flip .back .flip-btn{align-self:flex-end;margin-top:auto}
 .flip.ready .front{position:relative}
 /* the front button is a paper tab over the photo's top-right corner, so the card is no taller than the photo alone */
 .flip-btn.tab{position:absolute;top:16px;right:16px;background:var(--matte);box-shadow:0 1px 0 rgba(26,26,26,.35)}
@@ -530,11 +524,3 @@ body>main,body>.shell{width:100%}
   .rp-mark:hover::before{background:var(--ink)}
 }
 
-/* Decoration archive: the Worker fills [data-archive] with this grid (P5) */
-.archive-grid{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
-.plate-card figure{margin:0}
-.plate-card svg{display:block;width:100%;height:auto;background:var(--matte);border:1px solid #8a8470}
-.plate-card figcaption{margin-top:6px;font-family:var(--mono);font-size:12px;line-height:1.5}
-.plate-card details{margin-top:6px;font-family:var(--mono);font-size:12px}
-.plate-card summary{cursor:pointer}
-.plate-card pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;font-size:11px;line-height:1.4}

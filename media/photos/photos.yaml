@@ -15,6 +15,14 @@
     balance, exposure) and a print-like frame or a subtle palette-matched
     treatment chosen in P2. Avoid feathered/blurred edges.
 
+- file: 2026_portrait_01.jpg
+  year: 2026
+  caption: ""
+  alt: "Portrait of Teo Furlan, smiling, wearing glasses, a white collar and a dark sweater."
+  source: 2048x1365 original, cropped to a 1130x1130 square matching the LinkedIn framing
+  treatment: >
+    Hero photo on the home page. Exif is stripped by the Astro image pipeline.
+
 # Optional, later: a current photo as the "now" bookend of the timeline.
 # - file: YEAR_robot-arm_01.jpg
 #   caption: ""
